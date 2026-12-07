@@ -1,16 +1,26 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "charttimemachine",
+  "title": "Chart Time Machine",
+  "description": "Pick a date to find the number one single on Canada’s RPM chart. Compare two birthdays, follow a song and open the original chart.",
+  "category": "projects",
+  "tags": [
+    "music",
+    "RPM",
+    "charts",
+    "singles",
+    "birthday",
+    "nostalgia",
+    "Canada",
+    "songs",
+    "radio"
+  ],
+  "icon": "library-big",
+  "url": "/charttimemachine/",
+  "source": "https://github.com/jsdyer/charttimemachine",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "reference",
+    "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes."
   }
 }

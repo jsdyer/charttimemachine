@@ -1,40 +1,151 @@
 <!doctype html>
-<html lang="en-CA" data-theme="forest">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      What song was number one in Canada? RPM charts by date · CoolCode
+    </title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./common.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="https://coolcode.ca/"
+        ><img src="./mark.svg" width="33" height="33" alt="" />CoolCode.ca</a
+      >
+      <nav>
+        <a href="#sources">Sources &amp; method</a> &nbsp;
+        <a href="{{SOURCE_URL}}">GitHub ↗</a>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="kicker">
+          Canada on the radio &nbsp; / &nbsp; RPM singles &nbsp; / &nbsp;
+          1964–2000
+        </div>
+        <h1>{{TITLE}}</h1>
+        <p>{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
       </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
+      <p id="loading" role="status">Loading the collection…</p>
+      <noscript
+        >Enable JavaScript for the interactive controls. The sources and worked
+        example are below.</noscript
+      >
+      <div id="work" hidden>
+        <div class="controls">
+          <label
+            >Pick a date, such as a birthday<input
+              id="date"
+              type="date" /></label
+          ><label
+            >Compare a second date (optional)<input
+              id="other"
+              type="date" /></label
+          ><button id="clear">Clear comparison</button
+          ><button id="random">Surprise me</button>
+        </div>
+        <p id="range" class="sub"></p>
+        <div class="split" id="deck" aria-live="polite"></div>
+        <div class="row gap">
+          <button id="prev">← Earlier listing</button
+          ><button id="next">Later listing →</button
+          ><button id="card" class="primary">Save chart card (PNG)</button>
+        </div>
+        <p class="sub gap">
+          The card and copied link use chart dates. Your exact birthday stays in
+          this tab.
+        </p>
+        <section class="panel gap">
+          <h2>Find a song or artist</h2>
+          <div class="controls">
+            <label
+              >Search the number ones<input
+                id="find"
+                type="search"
+                placeholder="Try Céline Dion, Bryan Adams or a year" /></label
+            ><button id="reset">Show all</button>
+          </div>
+          <div id="examples" class="row"></div>
+          <p id="summary" class="gap" role="status"></p>
+          <div id="hits"></div>
+          <button id="more">Show more</button>
+        </section>
+        <div class="actions">
+          <button id="share">Copy link to this view</button
+          ><button id="print">Print</button
+          ><span id="shared" role="status"></span>
+        </div>
+      </div>
+      <!-- common-use-links -->
+      <section id="sources">
+        <h2>Sources and method</h2>
+        <p>
+          On July 13, 1985, Corey Hart’s <em>Never Surrender</em> topped the
+          Canadian singles chart. Open the
+          <a
+            href="https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=506&amp;app=rpm"
+            >RPM chart at Library and Archives Canada</a
+          >
+          to see the other positions. The searchable index here covers number
+          ones only.
+        </p>
+        <p>
+          We use the last listed date on or before your selection, within the
+          archive. A listing can repeat over a holiday or a combined issue.
+          Counts describe dates in the index. Spelling and joint credits can
+          split results. We do not extend the final listing beyond November 6,
+          2000.
+        </p>
+        <p>
+          Song, artist and date entries are adapted from the annual Canadian
+          lists by
+          <a
+            href="https://en.wikipedia.org/wiki/List_of_number-one_singles_in_Canada"
+            >Wikipedia contributors</a
+          >
+          under
+          <a href="https://creativecommons.org/licenses/by-sa/4.0/"
+            >CC BY-SA 4.0</a
+          >. We selected RPM entries, normalized text and joined dates to the
+          <a href="https://archive.org/details/rpm_dataset">RPMD chart index</a
+          >. The adapted index is available under the same licence. Each entry
+          links to its annual list and contributor history through that page.
+        </p>
+        <p>
+          A matching date supplies links to the
+          <a
+            href="https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/rpm.html"
+            >Library and Archives Canada RPM collection</a
+          >. Some records span more than one page. Dates and archive metadata
+          can disagree. We flag entries without an exact match and have not
+          checked every scan.
+        </p>
+        <p>
+          Selections stay in this tab. A copied link includes the chart dates
+          after the #. CoolCode counts aggregate visits. Source links open the
+          publisher’s site.
+        </p>
+      </section>
+      <nav class="row gap" aria-label="Related tools">
+        <a href="/namewaves/">Look up a name from the same era</a
+        ><a href="/retrocomputerstore/">Shop computers from the era</a
+        ><a href="/yesterdaysgroceries/">Build a historical grocery receipt</a>
+      </nav>
+    </main>
+    <footer>
+      <span
+        >By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a></span
+      ><a href="{{SOURCE_URL}}/tree/main/web/data">Data files on GitHub</a
+      >{{ISSUE_LINK}}
+    </footer>
+  </body>
 </html>

@@ -1,21 +1,27 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+const read = (name) =>
+  JSON.parse(
+    readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)),
+  );
+import { lookup, search, archive } from "../web/model.mjs";
+const rows = read("charts");
+test("dated credits and exact archive IDs", () => {
+  for (const [i, [d, s, a, ids]] of rows.entries()) {
+    assert.ok(s && a && ids.every(Number.isSafeInteger));
+    assert.equal(lookup(rows, d), i);
+    if (i) assert.ok(rows[i - 1][0] < d);
+  }
+  assert.equal(lookup(rows, "1964-01-01"), -1);
+  assert.equal(lookup(rows, "2000-11-07"), -1);
+  assert.equal(lookup(rows, "1985-02-29"), -1);
+  const r = rows[lookup(rows, "1985-07-15")];
+  assert.equal(r[1], "Never Surrender");
+  assert.match(archive(r[3][0]), /IdNumber=506&/);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test("new credits and accent insensitive search", () => {
+  const ext = [...rows, ["2000-11-07", "Extra", "Étoile", []]];
+  assert.equal(lookup(ext, "2000-11-07"), rows.length);
+  assert.equal(search(ext, "etoile extra").length, 1);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

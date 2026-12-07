@@ -1,40 +1,210 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
-}
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+import {
+  $,
+  box,
+  button,
+  el,
+  fail,
+  link,
+  num,
+  params,
+  read,
+  ready,
+} from "./common.mjs";
+import { archive, date, key, list, lookup, search } from "./model.mjs";
+function save(records) {
+  const c = document.createElement("canvas");
+  c.width = 1200;
+  c.height = 210 + records.length * 370;
+  const g = c.getContext("2d");
+  g.fillStyle = "#25163f";
+  g.fillRect(0, 0, c.width, c.height);
+  function line(t, x, y, size, color, w) {
+    g.fillStyle = color;
+    g.font = "bold " + size + "px system-ui";
+    g.fillText(t, x, y, w);
+  }
+  line("CANADA   /   RPM NUMBER ONES", 60, 81, 42, "#ffcb53", 1070);
+  records.forEach(([d, s, a], i) => {
+    const y = 120 + i * 370;
+    g.fillStyle = i ? "#a9f1de" : "#ffbbbf";
+    g.fillRect(50, y, 1100, 340);
+    for (const [r, col] of [
+      [118, "#201631"],
+      [56, "#ffcb53"],
+      [10, "#201631"],
+    ]) {
+      g.beginPath();
+      g.arc(200, y + 170, r, 0, 2 * Math.PI);
+      g.fillStyle = col;
+      g.fill();
     }
+    line(date(d), 355, y + 94, 39, "#452653", 730);
+    line(s, 355, y + 180, 67, "#211331", 730);
+    line(a, 355, y + 246, 46, "#211331", 730);
   });
+  line(
+    "CoolCode.ca/charttimemachine/    ·    RPM via Wikipedia contributors, CC BY-SA 4.0",
+    50,
+    c.height - 36,
+    26,
+    "#fff",
+    1100,
+  );
+  const a = link("", c.toDataURL());
+  a.download = "canada-" + records.map((r) => r[0]).join("-") + ".png";
+  a.click();
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+async function main() {
+  const [rows, cfg] = await Promise.all(["charts", "settings"].map(read));
+  const first = rows[0][0],
+    last = rows.at(-1)[0];
+  for (const id of ["date", "other"])
+    Object.assign($(id), { min: first, max: last, onchange: draw });
+  $("date").value = params.get("date") || cfg.date;
+  $("other").value = params.get("other") || "";
+  $("range").textContent =
+    date(first) +
+    " to " +
+    date(last) +
+    " · " +
+    num(rows.length) +
+    " listed dates. Between dates we use the preceding listing.";
+  const index = (id) => lookup(rows, $(id).value),
+    state = () =>
+      Object.fromEntries(
+        ["date", "other"].flatMap((id) =>
+          index(id) < 0 ? [] : [[id, rows[index(id)][0]]],
+        ),
+      );
+  let limit = cfg.limit;
+  function choose(i) {
+    $("date").value = rows[i][0];
+    draw();
+  }
+  function record(i) {
+    if (i < 0)
+      return box(
+        "section",
+        "record",
+        el("h2", "Choose a date in the archive"),
+        el("p", date(first) + " through " + date(last) + "."),
+      );
+    const [d, s, a, ids] = rows[i],
+      same = rows.filter((r) => key(r[1]) === key(s) && key(r[2]) === key(a));
+    const disc = el("div", "#1", "disc");
+    disc.setAttribute("aria-hidden", "true");
+    return box(
+      "section",
+      "record",
+      disc,
+      el("div", "RPM  /  " + date(d), "eyebrow"),
+      el("h2", s),
+      el("p", a, "artist"),
+      button(
+        same.length +
+          " listing" +
+          (same.length === 1 ? "" : "s") +
+          " at number one →",
+        () => {
+          $("find").value = s + " " + a;
+          filter();
+          $("find").focus();
+        },
+        "plain",
+      ),
+      box(
+        "div",
+        "refs",
+        ...ids.map((v, j) =>
+          link(
+            "Open RPM chart" +
+              (ids.length > 1 ? " · record " + (j + 1) : "") +
+              " ↗",
+            archive(v),
+          ),
+        ),
+        ...(ids.length
+          ? []
+          : [el("p", "No exact archive date match. Check the annual list.")]),
+        link("Annual singles list ↗", list(d)),
+      ),
+    );
+  }
+  function draw() {
+    const i = index("date"),
+      j = index("other"),
+      pair = !!$("other").value;
+    const near = box("section", "panel", el("h2", "Around this date"));
+    if (i >= 0)
+      for (
+        let n = Math.max(0, i - 2);
+        n <= Math.min(rows.length - 1, i + 2);
+        n++
+      ) {
+        const [d, s, a] = rows[n],
+          b = button("", () => choose(n), "hit");
+        b.append(el("span", date(d)), el("strong", s), el("span", a));
+        b.setAttribute("aria-pressed", String(n === i));
+        near.append(b);
+      }
+    $("deck").replaceChildren(record(i), pair ? record(j) : near);
+    $("prev").disabled = i <= 0;
+    $("next").disabled = i < 0 || i === rows.length - 1;
+    $("card").disabled = $("share").disabled = i < 0 || (pair && j < 0);
+    $("card").onclick = () => save(pair ? [rows[i], rows[j]] : [rows[i]]);
+  }
+  function filter(reset = true) {
+    if (reset) limit = cfg.limit;
+    const hits = search(rows, $("find").value);
+    $("summary").textContent =
+      num(hits.length) +
+      " matching dates · " +
+      num(new Set(hits.map((r) => key(r[1] + " " + r[2]))).size) +
+      " distinct song and artist credits. Choose a date to see its chart above.";
+    $("hits").replaceChildren(
+      ...hits.slice(0, limit).map(([d, s, a]) => {
+        const b = button(
+          "",
+          () => {
+            choose(lookup(rows, d));
+            $("date").focus();
+            $("date").scrollIntoView({ block: "center" });
+          },
+          "hit",
+        );
+        b.append(el("span", date(d)), el("strong", s), el("span", a));
+        return b;
+      }),
+    );
+    $("more").hidden = hits.length <= limit;
+  }
+  $("prev").onclick = () => choose(index("date") - 1);
+  $("next").onclick = () => choose(index("date") + 1);
+  $("random").onclick = () => choose(Math.floor(Math.random() * rows.length));
+  $("clear").onclick = () => {
+    $("other").value = "";
+    draw();
+  };
+  $("find").oninput = () => filter();
+  $("more").onclick = () => {
+    limit += cfg.limit;
+    filter(false);
+  };
+  $("reset").onclick = () => {
+    $("find").value = "";
+    filter();
+  };
+  $("examples").append(
+    ...cfg.artists.map((a) =>
+      button(a, () => {
+        $("find").value = a;
+        filter();
+      }),
+    ),
+  );
+  ready(state);
+  $("share").textContent = "Copy chart link";
+  draw();
+  filter();
+}
+main().catch(fail);
