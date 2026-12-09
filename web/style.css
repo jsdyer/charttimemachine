@@ -115,3 +115,5 @@ h1 {
 input[type="date"] {
   color-scheme: dark;
 }
+
+.listening{margin-top:1rem;line-height:1.55}.listening summary{cursor:pointer;font-weight:700}.listening p{font-size:1rem;line-height:1.55}

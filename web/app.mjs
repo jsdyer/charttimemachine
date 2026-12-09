@@ -11,6 +11,31 @@ import {
   ready,
 } from "./common.mjs";
 import { archive, date, key, list, lookup, search } from "./model.mjs";
+function listening(song, artist) {
+  const panel = el("details", null, "listening");
+  const search = (title, kind, q) => {
+    const a = link(
+      title,
+      "https://www.last.fm/search/" + kind + "?q=" + encodeURIComponent(q),
+    );
+    a.rel = "noreferrer";
+    return a;
+  };
+  panel.append(
+    el("summary", "Are people still playing it? · Last.fm"),
+    el(
+      "p",
+      "Open Last.fm and check the artist and recording. Listeners count different accounts. Plays count repeat listens too. Both describe Last.fm activity across time and countries. The RPM chart above covers one Canadian chart date.",
+    ),
+    box(
+      "div",
+      "refs",
+      search("Find this recording ↗", "tracks", artist + " " + song),
+      search("Explore the artist ↗", "artists", artist),
+    ),
+  );
+  return panel;
+}
 function save(records) {
   const c = document.createElement("canvas");
   c.width = 1200;
@@ -128,6 +153,7 @@ async function main() {
           : [el("p", "No exact archive date match. Check the annual list.")]),
         link("Annual singles list ↗", list(d)),
       ),
+      listening(s, a),
     );
   }
   function draw() {

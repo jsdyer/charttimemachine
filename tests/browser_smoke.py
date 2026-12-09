@@ -25,6 +25,11 @@ def exercise(page, url):
         "#deck"
     ) and "Chapel of Love" in page.inner_text("#deck")
     assert page.locator('a[href*="IdNumber=506"]').count() >= 1
+    page.locator(".listening summary").first.click()
+    from urllib.parse import parse_qs, urlsplit
+    song = urlsplit(page.locator(".listening a").first.get_attribute("href"))
+    assert song.hostname=="www.last.fm" and song.path=="/search/tracks"
+    assert "Corey Hart" in parse_qs(song.query)["q"][0]
     with page.expect_download() as save:
         page.click("#card")
     assert save.value.suggested_filename == "canada-1985-07-13-1964-06-22.png"

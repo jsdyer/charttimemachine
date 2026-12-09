@@ -6,6 +6,7 @@ Pick a date to find the number one single on Canada’s RPM chart. Compare two b
 
 <!-- coolcode:guide -->
 Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches.
+Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -35,3 +36,5 @@ Commit the reviewed inputs, source, tests, tool.json and this guide. Push main w
 ## Privacy
 
 No account, ads or saved profiles. Controls run in the browser. A shared link can include selections in its fragment. The shared counter receives aggregate tool events without the entered values. Following a source or related search opens its destination.
+
+The server adapter in integrations/listening.mjs is tested with fixtures and stays outside the published site. The live interface offers ordinary links. After reviewing the reply, check attribution, consent and limits before connecting counts to an explicit request for a chart entry. Keep results temporary and label the retrieval date. Reserve LASTFM_API_KEY for the server if approved.
