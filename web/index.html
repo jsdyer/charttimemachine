@@ -53,17 +53,40 @@
           ><button id="clear">Clear comparison</button
           ><button id="random">Surprise me</button>
         </div>
-        <p id="range" class="sub"></p>
-        <div class="split" id="deck" aria-live="polite"></div>
+        <p class="sub"><span id="range"></span> <button id="to-strip" class="plain">See birthday milestones ↓</button></p>
+        <div class="split" id="deck" tabindex="-1" aria-live="polite"></div>
         <div class="row gap">
           <button id="prev">← Earlier listing</button
           ><button id="next">Later listing →</button
           ><button id="card" class="primary">Save chart card (PNG)</button>
         </div>
+        <div class="actions">
+          <button id="share">Copy chart link</button>
+          <button id="print">Print</button>
+          <span id="shared" role="status"></span>
+        </div>
         <p class="sub gap">
           The card and copied link use chart dates. Your exact birthday stays in
           this tab.
         </p>
+        <section class="panel gap milestones">
+          <h2 id="milestones">Birthday milestones</h2>
+          <div class="controls">
+            <label>Birth date for this timeline
+              <input id="birth" type="date" autocomplete="off" />
+            </label>
+            <button id="use-date">Use first date above</button>
+          </div>
+          <p>Choose two songs, then open them together to save a chart card.
+            February 29 birthdays use February 28 in shorter years.</p>
+          <div id="strip" aria-label="Birthday charts" role="group"></div>
+          <div class="row gap">
+            <button id="pair" class="primary" disabled>Show pair above</button>
+            <span id="pick-status" role="status"></span>
+          </div>
+          <p class="sub">Age labels and the birth date field stay out of shared links and cards.
+            A listing can cover a holiday or combined issue. Check the archive for details.</p>
+        </section>
         <section class="panel gap">
           <h2>Find a song or artist</h2>
           <div class="controls">
@@ -79,11 +102,6 @@
           <div id="hits"></div>
           <button id="more">Show more</button>
         </section>
-        <div class="actions">
-          <button id="share">Copy link to this view</button
-          ><button id="print">Print</button
-          ><span id="shared" role="status"></span>
-        </div>
       </div>
       <!-- common-use-links -->
       <section id="sources">

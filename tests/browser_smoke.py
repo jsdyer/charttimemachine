@@ -40,6 +40,22 @@ def exercise(page, url):
     page.reload(wait_until="domcontentloaded", timeout=90000)
     page.locator("#work").wait_for()
     assert "Chapel of Love" in page.inner_text("#deck")
+    assert page.input_value("#birth") == ""
+    page.fill("#birth", "1985-07-15")
+    assert page.locator("#strip .outside").count() == 2
+    choices = page.locator("#strip input")
+    choices.nth(1).check()
+    choices.nth(2).check()
+    assert choices.first.is_disabled()
+    page.click("#pair")
+    assert "Phil Collins" in page.inner_text("#deck") and "Rod Stewart" in page.inner_text("#deck")
+    with page.expect_download() as save:
+        page.click("#card")
+    assert save.value.suggested_filename == "canada-1990-07-14-1995-07-10.png"
+    page.click("#share")
+    assert urlsplit(page.url).fragment == "date=1990-07-14&other=1995-07-10"
+    assert page.input_value("#birth") == "1985-07-15"
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.fill("#date", "2001-01-01")
     page.locator("#date").blur()
     assert page.locator("#share").is_disabled()

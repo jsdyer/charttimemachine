@@ -37,3 +37,25 @@ export const date = (d) =>
     month: "long",
     day: "numeric",
   });
+
+// Add calendar years in UTC. Use February 28 when an anniversary has no leap day.
+export function milestones(rows, birth, ages) {
+  if (!/^\d{4}-\d\d-\d\d$/.test(birth) || !Number.isFinite(Date.parse(birth))
+      || new Date(birth).toISOString().slice(0, 10) !== birth) return [];
+  return ages.map((age) => {
+    const stamp = new Date(birth);
+    stamp.setUTCFullYear(stamp.getUTCFullYear() + age);
+    const leap = stamp.getUTCDate() !== Number(birth.slice(8));
+    if (leap) stamp.setUTCDate(0);
+    const anniversary = stamp.toISOString().slice(0, 10);
+    const i = lookup(rows, anniversary);
+    const entry = rows[i];
+    if (!entry) return { age, leap };
+    const days = (d) => (Date.parse(d) - Date.parse(entry[0])) / 86400000;
+    return {
+      age, leap, entry,
+      lag: days(anniversary),
+      spacing: rows[i + 1] ? days(rows[i + 1][0]) : null,
+    };
+  });
+}

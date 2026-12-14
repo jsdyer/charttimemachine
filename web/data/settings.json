@@ -7,5 +7,6 @@
     "Alanis Morissette",
     "The Guess Who"
   ],
+  "milestoneAges": [0, 5, 10, 16, 18],
   "limit": 12
 }

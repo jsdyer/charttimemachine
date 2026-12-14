@@ -117,3 +117,26 @@ input[type="date"] {
 }
 
 .listening{margin-top:1rem;line-height:1.55}.listening summary{cursor:pointer;font-weight:700}.listening p{font-size:1rem;line-height:1.55}
+
+#strip {
+  display: grid;
+  gap: .7rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
+}
+#strip > div {
+  padding: .8rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+.milestone { background: var(--bg); }
+.milestone:has(:checked) { box-shadow: inset 0 0 0 2px #a9f1de; }
+.milestone label { cursor: pointer; font-weight: normal; }
+.milestone b { font: bold 1.2rem/1.2 Georgia, serif; color: #ffbec2; }
+.milestone input { width: 1.1rem; min-height: 0; height: 1.1rem; margin: 0; accent-color: #a9f1de; }
+.milestone .age { display: flex; align-items: center; gap: .5rem; color: #a9f1de; }
+.milestone a { margin-top: auto; font-size: .9rem; }
+.outside { color: var(--muted); }
+@media print { .milestones { display: none; } }

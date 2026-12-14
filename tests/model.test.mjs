@@ -25,3 +25,18 @@ test("new credits and accent insensitive search", () => {
   assert.equal(lookup(ext, "2000-11-07"), rows.length);
   assert.equal(search(ext, "etoile extra").length, 1);
 });
+
+import { milestones } from "../web/model.mjs";
+test("birthday strip preserves chart dates and leaves uncovered ages blank", () => {
+  const items = milestones(rows, "1985-07-15", read("settings").milestoneAges);
+  assert.deepEqual(items.map(x => x.entry?.[0]), [
+    "1985-07-13", "1990-07-14", "1995-07-10", undefined, undefined,
+  ]);
+  assert.equal(items[0].lag, 2);
+  assert.equal(milestones(rows, "1958-08-01", [0, 7])[1].entry[0].slice(0, 4), "1965");
+  assert.deepEqual(milestones(rows, "1985-02-29", [0]), []);
+  const leap = milestones([["1985-02-28"], ["1985-03-15"]], "1984-02-29", [1])[0];
+  assert.equal(leap.lag, 0);
+  assert.equal(leap.leap, true);
+  assert.equal(leap.spacing, 15);
+});

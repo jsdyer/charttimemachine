@@ -10,7 +10,7 @@ import {
   read,
   ready,
 } from "./common.mjs";
-import { archive, date, key, list, lookup, search } from "./model.mjs";
+import { archive, date, key, list, lookup, milestones, search } from "./model.mjs";
 function listening(song, artist) {
   const panel = el("details", null, "listening");
   const search = (title, kind, q) => {
@@ -157,6 +157,7 @@ async function main() {
     );
   }
   function draw() {
+    $("shared").textContent = "";
     const i = index("date"),
       j = index("other"),
       pair = !!$("other").value;
@@ -204,6 +205,65 @@ async function main() {
     );
     $("more").hidden = hits.length <= limit;
   }
+  // The birthday remains private even when the visitor changes the chart pair.
+  function showMilestones() {
+    const items = milestones(rows, $("birth").value, cfg.milestoneAges);
+    const strip = $("strip"), picks = [];
+    strip.replaceChildren();
+    function selection() {
+      const chosen = picks.filter(({ input }) => input.checked);
+      for (const { input } of picks)
+        input.disabled = chosen.length === 2 && !input.checked;
+      $("pair").disabled = chosen.length !== 2;
+      $("pick-status").textContent = !items.length
+        ? "Enter a birth date to start."
+        : picks.length < 2
+          ? "Fewer than two dates in the archive. Try another year."
+          : chosen.length + " of 2 selected" + (chosen.length === 2 ? " · Clear one to switch." : "");
+      $("pair").onclick = () => {
+        if (chosen.length !== 2) return;
+        $("date").value = chosen[0].chart;
+        $("other").value = chosen[1].chart;
+        draw();
+        $("deck").focus();
+        $("deck").scrollIntoView({ block: "start" });
+      };
+    }
+    for (const { age, entry, leap, lag, spacing } of items) {
+      const title = el("strong", age ? "Age " + age : "Birth");
+      if (!entry) {
+        strip.append(box("div", "outside", title, el("small", "Outside chart coverage")));
+        continue;
+      }
+      const [chart, song, artist, ids] = entry, input = el("input");
+      input.type = "checkbox";
+      input.onchange = selection;
+      picks.push({ input, chart });
+      const notes = [lag ? lag + (lag === 1 ? " day earlier" : " days earlier") : "Exact chart date"];
+      if (leap) notes.push("Feb 28 used");
+      if (spacing > 8) notes.push(spacing + " days to next listing · possible combined issue");
+      if (!ids.length) notes.push("No exact archive match");
+      strip.append(box("div", "milestone",
+        box("label", "", box("span", "age", input, title),
+          el("b", song), el("span", artist), el("span", date(chart))),
+        el("small", notes.join(" · ")),
+        ids.length ? link("RPM record ↗", archive(ids[0])) : link("Annual list ↗", list(chart))));
+    }
+    selection();
+  }
+  function useFirstDate() {
+    $("birth").value = $("date").value;
+    showMilestones();
+  }
+  $("to-strip").onclick = () => {
+    $("birth").focus({ preventScroll: true });
+    $("milestones").scrollIntoView({ block: "start" });
+  };
+  $("birth").oninput = showMilestones;
+  $("use-date").onclick = useFirstDate;
+  $("date").oninput = useFirstDate;
+  if (!params.has("date")) $("birth").value = $("date").value;
+  showMilestones();
   $("prev").onclick = () => choose(index("date") - 1);
   $("next").onclick = () => choose(index("date") + 1);
   $("random").onclick = () => choose(Math.floor(Math.random() * rows.length));
