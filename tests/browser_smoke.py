@@ -15,6 +15,8 @@ def exercise(page, url):
     page.add_init_script(
         "Object.defineProperty(navigator,'globalPrivacyControl',{get:()=>true})"
     )
+    page.route("**/chartwatch/data/artists.json",lambda route: route.fulfill(json={"weeks":[
+        {"start":"2026-12-07","end":"2026-12-13","rows":[{"title":"Corey Hart"}]}]}))
     page.goto(url, wait_until="domcontentloaded", timeout=90000)
     page.locator("#work").wait_for(timeout=45000)
     assert page.title() and page.locator("link[rel=canonical]").count() == 1
@@ -27,6 +29,12 @@ def exercise(page, url):
     assert page.locator('a[href*="IdNumber=506"]').count() >= 1
     page.locator(".listening summary").first.click()
     from urllib.parse import parse_qs, urlsplit
+    page.wait_for_selector('.follow a[href*="chartwatch/"]')
+    links = page.locator(".follow a").evaluate_all("links=>links.map(a=>a.href)")
+    assert len(links)==3 and sum('chartwatch' in x for x in links)==1
+    assert all('1985' not in url and '1964' not in url for url in links)
+    assert 'artist=Corey+Hart' in links[0] and 'credit=Corey+Hart' in links[1]
+    assert 'artist=The+Dixie+Cups' in links[2]
     song = urlsplit(page.locator(".listening a").first.get_attribute("href"))
     assert song.hostname=="www.last.fm" and song.path=="/search/tracks"
     assert "Corey Hart" in parse_qs(song.query)["q"][0]
@@ -76,7 +84,7 @@ if __name__ == "__main__":
             if live and "HTTPS_PROXY" in os.environ
             else None
         )
-        browser = p.chromium.launch(proxy=proxy)
+        browser = p.chromium.launch(proxy=proxy, executable_path=os.getenv("CHROME_BIN"))
         for width in (1280, 320):
             page = browser.new_page(
                 viewport=dict(width=width, height=880),

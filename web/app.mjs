@@ -10,7 +10,7 @@ import {
   read,
   ready,
 } from "./common.mjs";
-import { archive, date, key, list, lookup, milestones, search } from "./model.mjs";
+import { archive, artistCharts, artistLinks, date, key, list, lookup, milestones, search } from "./model.mjs";
 function listening(song, artist) {
   const panel = el("details", null, "listening");
   const search = (title, kind, q) => {
@@ -81,6 +81,21 @@ function save(records) {
 }
 async function main() {
   const [rows, cfg] = await Promise.all(["charts", "settings"].map(read));
+  // Fixed same-site download. Birth dates and searches never enter the request.
+  const charts = fetch("../chartwatch/data/artists.json", {
+    credentials: "omit", referrerPolicy: "no-referrer", signal: AbortSignal.timeout?.(12000),
+  }).then((r) => r.ok ? r.json() : null).then(artistCharts).catch(() => null);
+  function follow(artist) {
+    const panel = el("div", null, "refs follow");
+    const initial = artistLinks(artist);
+    for (const item of initial) panel.append(link(item.text, item.url));
+    charts.then((index) => {
+      if (!index || !panel.isConnected) return;
+      for (const item of artistLinks(artist, index).slice(initial.length))
+        panel.append(link(item.text, item.url));
+    });
+    return panel;
+  }
   const first = rows[0][0],
     last = rows.at(-1)[0];
   for (const id of ["date", "other"])
@@ -153,6 +168,7 @@ async function main() {
           : [el("p", "No exact archive date match. Check the annual list.")]),
         link("Annual singles list ↗", list(d)),
       ),
+      follow(a),
       listening(s, a),
     );
   }

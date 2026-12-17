@@ -140,3 +140,5 @@ input[type="date"] {
 .milestone a { margin-top: auto; font-size: .9rem; }
 .outside { color: var(--muted); }
 @media print { .milestones { display: none; } }
+
+.follow {border-top:1px solid #29163370;margin-top:.8rem;padding-top:.8rem;overflow-wrap:anywhere}

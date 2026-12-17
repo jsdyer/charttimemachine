@@ -59,3 +59,48 @@ export function milestones(rows, birth, ages) {
     };
   });
 }
+
+// Match the complete printed credit, retaining accents and joint names.
+// Discard duplicate credits within a chart. Newest completed edition wins.
+const credit = (s) => s.normalize("NFC").trim().toLowerCase();
+export function artistCharts(data) {
+  const found = new Map();
+  for (const period of ["week", "month", "quarter", "half_yearly", "year"]) {
+    const editions = period === "week" ? data.weeks : data.periods?.[period];
+    for (const { start, end, rows } of editions || []) {
+      if (![start, end].every((d) => /^\d{4}-\d\d-\d\d$/.test(d) &&
+          Number.isFinite(Date.parse(d)) && new Date(d).toISOString().slice(0,10) === d) || start > end) continue;
+      const ranks = new Map();
+      rows.forEach(({title,ambiguous}, i) => {
+        const name = credit(title);
+        ranks.set(name, ambiguous || ranks.has(name) ? 0 : i + 1);
+      });
+      for (const [name, rank] of ranks) {
+        if (name && rank && (!found.has(name) || found.get(name).end < end))
+          found.set(name, {period, start, end, rank});
+      }
+    }
+  }
+  return found;
+}
+
+export function artistLinks(artist, charts) {
+  const links = [];
+  if (!artist.trim() || /\p{Cc}/u.test(artist)) return links;
+  if (artist.length <= 150) links.push({
+    text: "Find albums by " + artist + " in Setlist Atlas →",
+    url: "https://coolcode.ca/setlistatlas/#albums&" + new URLSearchParams({artist, store:"CA"}),
+  });
+  const hit = charts?.get(credit(artist));
+  if (hit) {
+    const {start, end, period, rank} = hit;
+    const query = new URLSearchParams({chart:"artists", period, week:start});
+    const when = new Intl.DateTimeFormat("en-CA",{year:"numeric",month:"short",day:"numeric",timeZone:"UTC"})
+      .formatRange(new Date(start),new Date(end));
+    links.push({
+      text: "Chart Watch · ListenBrainz artist #" + rank + " · " + when + " →",
+      url: "https://coolcode.ca/chartwatch/?" + query + "#" + new URLSearchParams({credit:artist}),
+    });
+  }
+  return links;
+}

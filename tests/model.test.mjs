@@ -5,7 +5,7 @@ const read = (name) =>
   JSON.parse(
     readFileSync(new URL("../web/data/" + name + ".json", import.meta.url)),
   );
-import { lookup, search, archive } from "../web/model.mjs";
+import { lookup, search, archive, artistCharts, artistLinks } from "../web/model.mjs";
 const rows = read("charts");
 test("dated credits and exact archive IDs", () => {
   for (const [i, [d, s, a, ids]] of rows.entries()) {
@@ -39,4 +39,21 @@ test("birthday strip preserves chart dates and leaves uncovered ages blank", () 
   assert.equal(leap.lag, 0);
   assert.equal(leap.leap, true);
   assert.equal(leap.spacing, 15);
+});
+
+test('Only a complete unique artist credit can open a dated artist chart', () => {
+  const chart = (start,end,...titles) => ({start,end,rows:titles.map(title=>({title}))});
+  const name = 'A + B & Céline #1';
+  const index = artistCharts({
+    weeks: [chart('2026-12-07','2026-12-13','Other',name,'X','X')],
+    periods:{year:[chart('2025-01-01','2025-12-31',name,'Year only')]},
+  });
+  const [albums, watch] = artistLinks(name,index);
+  assert.equal(new URLSearchParams(new URL(albums.url).hash.slice(8)).get('artist'),name);
+  assert.equal(new URLSearchParams(new URL(watch.url).hash.slice(1)).get('credit'),name);
+  assert.equal(new URL(watch.url).searchParams.get('week'),'2026-12-07');
+  assert.match(watch.text, /#2/);
+  assert.equal(new URL(artistLinks('Year only',index)[1].url).searchParams.get('period'),'year');
+  for (const label of ['A','X','Celine','A + B & Celine #1']) assert.equal(artistLinks(label,index).length,1);
+  assert.equal(artistLinks(name,null).length,1);
 });

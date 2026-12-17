@@ -8,6 +8,7 @@ Pick a date to find the number one single on Canada’s RPM chart. Compare two b
 Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches.
 Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive.
 Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm.
+On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -15,6 +16,10 @@ Open the Last.fm section on either record to find the song or artist and compare
 The fixed 1964–2000 index covers dated number-one singles. The last listed date on or before the input wins, within the covered range. A repeated credit counts once per listed date, including combined or holiday listings. Date matches connect to Library and Archives Canada (LAC) records. They do not establish that each title has been independently checked against a scan.
 
 **Data attribution.** Dates, song and artist credits in [charts.json](web/data/charts.json) are adapted from the [annual Canadian lists](https://en.wikipedia.org/wiki/List_of_number-one_singles_in_Canada) by Wikipedia contributors. Each year links back from the interface to the page and its revision history. The adapted index is shared under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). We selected RPM rows, expanded repeated cells, corrected text and matched dates to Top Singles item numbers from [RPMD by cdrini](https://github.com/cdrini/rpmd). Scans remain with [LAC](https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/rpm.html). Data terms are separate from the software licence.
+
+## Follow the artist
+
+Chart Time Machine reads Chart Watch’s saved artist index from CoolCode once per visit. Matching compares the full credit with case and Unicode normalization, preserving accents and collaborations. The most recent period with a unique matching name supplies the link. Ties prefer shorter periods. If that file is unavailable, the RPM archive and Setlist Atlas links still work. Setlist Atlas carries the artist name into the Canadian store search, which runs only after you choose Find artists. Neither link includes the birthday, search box or comparison date.
 
 ## Expand or customize
 
