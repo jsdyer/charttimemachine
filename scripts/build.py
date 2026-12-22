@@ -8,6 +8,7 @@ import shutil
 import tempfile
 from urllib.parse import urlsplit
 
+from rpm_pages import publish
 from navigation import finish_navigation
 from search_metadata import add_search_metadata
 
@@ -128,6 +129,8 @@ def build(root=ROOT):
                           url=f'{tool["url"]}{entry["slug"]}/')
             body = render_page(definition.read_text(encoding="utf-8"), preset, "../")
             (directory / "index.html").write_text(body, encoding="utf-8")
+        if tool["id"] == "charttimemachine":
+            publish(stage)
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()

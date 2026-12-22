@@ -9,6 +9,7 @@ Try July 13, 1985, compare another birthday and save a two-song card. Search an 
 Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive.
 Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm.
 On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas.
+Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over.
 <!-- /coolcode:guide -->
 
 ## Sources and interpretation
@@ -24,6 +25,17 @@ Chart Time Machine reads Chart Watch’s saved artist index from CoolCode once p
 ## Expand or customize
 
 Edit web/data/settings.json for the opening chart date, positive results limit, example artists and milestoneAges (distinct nonnegative whole years in ascending order, with zero for birth). Milestones use February 28 for leap-day birthdays in non-leap years. Gaps over eight days to the next listing flag a possible combined issue. The index does not identify combined issues definitively. Each charts.json row contains ISO date, title, credited artist and an array of LAC record numbers, empty if unmatched. Keep dates unique and sorted. For a rebuild, save English Wikipedia List_of_number-one_singles_of_YEAR_(Canada) HTML as wYEAR for 1964 through 2000 in a temporary directory. Save [RPMD metadata](https://archive.org/download/rpm_dataset/rpm_charts_pages_metadata.csv) there as rpm.csv. With beautifulsoup4 and lxml installed run python3 scripts/import_charts.py DIRECTORY and review the diff, especially changed dates, merged credits and missing scans. Update the year bounds and methodology if extending coverage. This closed historical series has no scheduled fetch. Shared URLs and downloaded cards contain the matched listings only.
+
+### Chart guides
+
+The build generates four linked pages in `rpm/` from the same dated archive. Use the filter to find a song, year or credit. Open a row for its full history and follow the dated links to the matching selection in the tool. The controls work locally. The tables and source links work with scripts disabled. Opening a comparison starts the interactive explorer, which uses JavaScript.
+
+- [Christmas leaders](https://coolcode.ca/charttimemachine/rpm/christmas-number-ones/) use the last date on or before each December 25 inside the archive. A missing record may come with an earlier link only for the very same song and credit. The dates span Christmas 1964 through Christmas 1999.
+- [Bryan Adams](https://coolcode.ca/charttimemachine/rpm/bryan-adams/) counts distinct titles under two reviewed credits. The multi-artist credit stays intact.
+- [Longest runs](https://coolcode.ca/charttimemachine/rpm/longest-number-one-runs/) groups consecutive dates with the same title and full credit. Compare the publication gap in the [1981 annual list](https://en.wikipedia.org/wiki/List_of_number-one_singles_of_1981_(Canada)) with the dates matching RPMD. Each bar counts listings, including carried-forward dates.
+- [Returns to number one](https://coolcode.ca/charttimemachine/rpm/returns-to-number-one/) requires a different title or credit between two runs. Each return includes the leaders in between. The closest dates can be opened as a pair.
+
+After changing the archive, confirm the examples and date bounds in `scripts/rpm_pages.py`. Review artist credit variants, counts, annual list notes and the publication gap before updating the test expectations. Keep the existing archive licence and the dated links. Guide pages appear before the shared navigation pass. The hub supplies their sitemap entries through its use cases.
 
 ## Build, test and publish
 

@@ -142,3 +142,25 @@ input[type="date"] {
 @media print { .milestones { display: none; } }
 
 .follow {border-top:1px solid #29163370;margin-top:.8rem;padding-top:.8rem;overflow-wrap:anywhere}
+
+/* Match the record sleeves to the four listening guides. */
+.guide-links { margin-top: 2rem; }
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr));
+  gap: .65rem;
+}
+.features a {
+  display: flex;
+  align-items: center;
+  padding: .7rem .9rem;
+  font-weight: 700;
+  height: 100%;
+  border-left: 4px solid #ffbec2;
+  background: var(--paper);
+}
+.features li:nth-child(even) a { border-color: #a9f1de; }
+.features a:hover { background: #493365; }

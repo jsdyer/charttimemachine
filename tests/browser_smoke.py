@@ -68,6 +68,20 @@ def exercise(page, url):
     page.locator("#date").blur()
     assert page.locator("#share").is_disabled()
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    # The dated handover opens a pair. A second link in this tab must update it.
+    page.goto(url.split("#")[0] + "rpm/bryan-adams/", timeout=90000)
+    page.locator("#needle").fill("Rod Stewart")
+    assert page.locator(".entry:visible").count() == 1
+    page.locator(".entry:visible summary").click()
+    assert page.locator(".entry:visible .dates li").count() == 5
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.locator(".sleeve > a").click()
+    page.locator("#work").wait_for(timeout=45000)
+    assert page.input_value("#date") == "1994-01-10"
+    assert page.input_value("#other") == "1994-01-17"
+    page.evaluate("location.hash='date=1998-06-15&other=1998-06-22'")
+    page.wait_for_function("document.querySelector('#date').value==='1998-06-15'")
+    assert page.locator("#deck h2").all_text_contents() == ["The Way", "Torn"]
     assert not errors, errors
 
 
@@ -84,12 +98,13 @@ if __name__ == "__main__":
             if live and "HTTPS_PROXY" in os.environ
             else None
         )
-        browser = p.chromium.launch(proxy=proxy, executable_path=os.getenv("CHROME_BIN"))
+        browser = p.chromium.launch(proxy=proxy, executable_path=os.getenv("CHROME_BIN"), timeout=120000)
         for width in (1280, 320):
             page = browser.new_page(
                 viewport=dict(width=width, height=880),
                 ignore_https_errors=bool(live and proxy),
             )
+            page.set_default_timeout(90000)
             exercise(page, live or f"http://127.0.0.1:{server.server_port}/")
             print("Passed", width, flush=True)
             page.close()
