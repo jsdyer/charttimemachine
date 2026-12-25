@@ -5,12 +5,21 @@
 Pick a date to find the number one single on Canada’s RPM chart. Compare two birthdays, follow a song and open the original chart.
 
 <!-- coolcode:guide -->
+Replay The Power of Love from three debuts. At week 13, look for Air Supply and Huey Lewis on the same page. Try Cherish next to compare the first and last artists.
 Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches.
 Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive.
 Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm.
 On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas.
 Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over.
 <!-- /coolcode:guide -->
+
+## Who got there fastest?
+
+[Slide through The Power of Love](https://coolcode.ca/charttimemachine/#titles=1985-08-24&week=9). Starting at each artist’s debut, compare 13 printed chart weeks, open the ranks for the original issues, then pick any of the shared titles. The first and last artists link to the existing date comparison and PNG card. A title link includes only a public first-place date and, for the replay, a chart week.
+
+The 14 titles and 30 credits come from grouping the annual index by title, ignoring capitalization only. Each distinct full credit counts once, even when a soloist also appears in a duet. The gap uses the earliest listed No. 1 date for each of the first and last credits in UTC. A matching title does not establish the composition. The [Academy](https://www.oscars.org/oscars/ceremonies/1986/L) identifies the film song’s writers. [Dion’s official credits](https://www.celinedion.com/discography/my-love-essential-collection/) and [MusicBrainz](https://musicbrainz.org/release/592e2a44-ff25-4388-abc3-02a9d952072d) connect her recording to the Rush song. The Merrilee Rush spelling follows the July 6, 1968 RPM scan (LAC 4995) and [Recording Academy](https://www.grammy.com/artists/merrilee-rush/14074/).
+
+For the replay, 39 positions were transcribed from the archived RPM singles scans in [RPMD](https://archive.org/details/rpm_dataset). The printed weeks column treats NEW as week 1. A break between December 25 and January 10 skips calendar time without adding a chart point. On LAC item 340, Air Supply enters at No. 90 while Huey Lewis and the News sit at No. 4. Items 1427, 1432, 1575 and 1579 show All for Love at No. 1 with Dion at No. 2. The evidence table links each position to its LAC record. The scanned pages are not redistributed here.
 
 ## Sources and interpretation
 
@@ -25,6 +34,8 @@ Chart Time Machine reads Chart Watch’s saved artist index from CoolCode once p
 ## Expand or customize
 
 Edit web/data/settings.json for the opening chart date, positive results limit, example artists and milestoneAges (distinct nonnegative whole years in ascending order, with zero for birth). Milestones use February 28 for leap-day birthdays in non-leap years. Gaps over eight days to the next listing flag a possible combined issue. The index does not identify combined issues definitively. Each charts.json row contains ISO date, title, credited artist and an array of LAC record numbers, empty if unmatched. Keep dates unique and sorted. For a rebuild, save English Wikipedia List_of_number-one_singles_of_YEAR_(Canada) HTML as wYEAR for 1964 through 2000 in a temporary directory. Save [RPMD metadata](https://archive.org/download/rpm_dataset/rpm_charts_pages_metadata.csv) there as rpm.csv. With beautifulsoup4 and lxml installed run python3 scripts/import_charts.py DIRECTORY and review the diff, especially changed dates, merged credits and missing scans. Update the year bounds and methodology if extending coverage. This closed historical series has no scheduled fetch. Shared URLs and downloaded cards contain the matched listings only.
+
+The shared title picker rebuilds from the full local index on every load. To correct the replay, open the LAC chart or find the corresponding Top Singles PDF by item number in the RPMD chart pages ZIP. Compare the week, rank and artist on the scan. Edit the issue date, printed chart week, rank and LAC item number in web/power.mjs. Check the adjacent issues, any captions in web/title-model.mjs and the evidence links in web/index.html. Rerun the tests and publication steps below. A replay is shown only when the full set of credits and first No. 1 dates still matches.
 
 ### Chart guides
 

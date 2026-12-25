@@ -11,6 +11,7 @@
     <link rel="icon" href="./mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="./common.css" />
     <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./titles.css" />
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
@@ -41,6 +42,7 @@
         example are below.</noscript
       >
       <div id="work" hidden>
+        <a class="noprint" id="titles-open" href="#titles=1985-08-24&amp;week=9">Three artists took The Power of Love to No. 1. Who got there fastest? ↓</a>
         <div class="controls">
           <label
             >Pick a date, such as a birthday<input
@@ -69,6 +71,49 @@
           The card and copied link use chart dates. Your exact birthday stays in
           this tab.
         </p>
+        <section id="titles" class="noprint" aria-labelledby="titles-name" hidden>
+          <div class="tw-top">
+            <div>
+              <p class="tw-sign">Canada · RPM singles · 1964–2000</p>
+              <h2 id="titles-name" tabindex="-1"></h2>
+              <p id="titles-question"></p>
+            </div>
+            <label><span id="titles-count">Find another shared title</span>
+              <select id="titles-pick"></select>
+            </label>
+          </div>
+          <div id="titles-tracks"></div>
+          <div class="tw-lower">
+            <div id="titles-rail">
+              <label for="titles-week" id="titles-where"></label>
+              <input id="titles-week" aria-label="Chart week" min="1" max="13" step="1" type="range" aria-describedby="titles-answer">
+              <button id="titles-first" type="button">Debuts</button>
+              <button id="titles-last" type="button">Week 13</button>
+            </div>
+            <p id="titles-answer" role="status"></p>
+            <p id="titles-twist" hidden>Look twice at the <a href="https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=340&amp;app=rpm">September 21, 1985 chart</a>. Huey Lewis and the News were still at No. 4 when Air Supply debuted with the very same title at No. 90.</p>
+            <p id="titles-composition">Three recordings, two songs. Céline Dion sang the song Jennifer Rush co-wrote. Huey Lewis and the News had a different tune in <em>Back to the Future</em>.</p>
+            <div class="tw-more">
+              <button id="titles-feature" type="button">The Power of Love</button>
+              <button id="titles-cherish" type="button">Cherish</button>
+              <button id="titles-next" type="button">Next title →</button>
+              <a id="titles-pair">Compare their No. 1 dates</a>
+              <a id="titles-share">Link to this view</a>
+            </div>
+            <p id="titles-missing" hidden>That selection is unavailable. Showing a listed comparison.</p>
+            <details id="titles-proof">
+              <summary>See the chart dates and check the credits</summary>
+              <p id="titles-method"></p>
+              <div id="titles-sources"></div>
+              <div id="titles-climb">
+                <p>Each bar is one chart week, with the tallest possible bar at No. 1 and the dark bar on your chosen week. Read down each RPM singles page for the artist. Read across for its position that issue and its printed week count. “New” counts as week 1. We follow each record through its first 13 chart weeks. Dates can skip over holidays. The three calendars start years apart.</p>
+                <p>Check the songwriters in <a href="https://www.oscars.org/oscars/ceremonies/1986/L">the Academy’s 1986 list</a> and <a href="https://www.celinedion.com/discography/my-love-essential-collection/">Céline Dion’s credits</a>. The <a href="https://musicbrainz.org/release/592e2a44-ff25-4388-abc3-02a9d952072d">recording entry on MusicBrainz</a> links Dion’s cover to the Jennifer Rush song.</p>
+                <div id="titles-table"></div>
+              </div>
+              <p>Source pages in the <a href="https://archive.org/details/rpm_dataset">RPMD collection</a> use the same Library and Archives Canada item numbers. The number-one index is adapted from Canadian annual lists by Wikipedia contributors under <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>. <a href="#sources">Full sources and limitations</a></p>
+            </details>
+          </div>
+        </section>
         <section class="panel gap milestones">
           <h2 id="milestones">Birthday milestones</h2>
           <div class="controls">

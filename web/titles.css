@@ -1,0 +1,142 @@
+#titles-open {
+  display: inline-block;
+  margin-bottom: 1.15rem;
+  font-weight: 700;
+}
+#titles {
+  margin: 1.6rem 0;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: linear-gradient(121deg, #432c5a, #2c2046 68%);
+  padding: clamp(.8rem, 2.2vw, 1.65rem);
+}
+.tw-top, #titles-tracks, #titles-sources {
+  display: grid;
+  gap: clamp(.65rem,1.5vw,1rem);
+}
+.tw-top {
+  align-items: center;
+  grid-template-columns: minmax(0,1fr) minmax(13.7rem,28%);
+  margin-bottom: 1rem;
+}
+#titles-question { margin: 0; }
+.tw-sign {
+  font: bold .79rem/1.3 ui-monospace,monospace;
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  color: #a9f1de;
+  margin-bottom: .35rem;
+}
+#titles-name {
+  font: italic bold clamp(2.05rem,4vw,3.15rem)/1.07 Georgia,serif;
+  color: #ffbec2;
+  margin-bottom: .5rem;
+}
+#titles-tracks, #titles-sources {
+  grid-template-columns: repeat(auto-fit,minmax(min(100%,13rem),1fr));
+}
+.tw-sleeve {
+  --stock: #ffbec2;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: .8rem;
+  padding: clamp(.6rem, 1.4vw, 1rem);
+  color: #241637;
+  background: var(--stock);
+  box-shadow: inset 0 -5px #24163729;
+  border-radius: 6px;
+}
+.tw-sleeve:nth-child(2) { --stock:#a9f1de; }
+.tw-sleeve:nth-child(3) { --stock:#ffcf66; }
+.tw-rank {
+  display: grid;
+  place-items: center;
+  width: clamp(4.1rem,8vw,6.8rem);
+  aspect-ratio: 1;
+  font: 900 clamp(1rem,1.65vw,1.35rem)/1 system-ui,sans-serif;
+  letter-spacing: -.035em;
+  background:
+    radial-gradient(circle, var(--stock) 0 36%,transparent 37%),
+    conic-gradient(from 10deg,#fff0,#fff4 45deg,#fff0 80deg,#fff0 174deg,#fff4 225deg,#fff0 260deg),
+    repeating-radial-gradient(circle,#191426 0 2px,#39314c 3px 4px);
+  border-radius: 50%;
+  box-shadow: 2px 4px #140e2422;
+}
+.tw-info h3 { margin:0 0 .38rem; font-size:clamp(1rem,1.76vw,1.31rem); }
+.tw-info { font-size:.9rem; }
+.tw-info a { color:inherit; font-weight:600; }
+.tw-info a:focus-visible { outline-color:#241637; }
+.tw-bars {
+  height: 2.2rem;
+  width: 100%;
+  grid-column: 1/-1;
+  margin: .8rem 0 .3rem;
+  display: flex;
+  gap: 4px;
+  align-items:end;
+  border-bottom:1px solid currentColor;
+}
+.tw-bars span { background:currentColor; min-height:2px; flex:1; opacity:.55; }
+.tw-bars .tw-now { opacity:1; outline:2px solid currentColor; }
+.tw-bars .tw-later { opacity:.18; }
+#titles-rail {
+  margin-top: .8rem;
+  display:grid;
+  align-items:center;
+  gap:.7rem;
+  grid-template-columns: auto 1fr auto auto;
+}
+#titles-week {
+  width:100%;
+  margin:0;
+  padding:0;
+  accent-color:#ffcf66;
+  cursor:pointer;
+}
+#titles-answer {
+  font-weight:bold;
+  color:#ffdb72;
+  font-size:1.12rem;
+  margin-top:.8rem;
+  margin-bottom:.35rem;
+}
+.tw-more {
+  display:flex;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:.65rem 1rem;
+  margin:1rem 0;
+}
+#titles-proof { border-top:1px solid var(--line); padding-top:.8rem; }
+#titles-proof summary { font-weight:bold; }
+#titles-proof p { margin: .75rem 0; }
+#titles-proof ul { padding-left:1.25rem; margin-top: .25rem; }
+#titles-table table { table-layout:fixed; }
+#titles-table th, #titles-table td { text-align:center; padding:.25rem; }
+#titles-table tr.tw-selected { background:#574368; }
+#titles-table a { display:block; padding:.5rem .2rem; }
+@media (max-width:810px) {
+  .tw-top { grid-template-columns: 1fr; }
+  #titles-tracks { grid-template-columns:1fr; }
+  .tw-sleeve { grid-template-columns:auto 1fr minmax(4rem,30%); }
+  .tw-bars { grid-column:auto; }
+  #titles-rail { grid-template-columns:1fr auto auto; gap:.4rem; }
+  #titles-week { grid-column:1/-1; grid-row:2; }
+}
+@media (max-width:500px) {
+  .tw-sleeve { grid-template-columns:auto 1fr; }
+  .tw-bars { display:none; }
+  #titles-rail button { padding:.4rem; font-size:.89rem; }
+  .tw-more { gap:.6rem; }
+  #titles-table { font-size:.86rem; }
+}
+
+/* This is a heading targeted for navigation, never an interactive control. */
+#titles-name:focus { outline:none; }
+@media (max-width:370px) {
+  .tw-sign { letter-spacing:.035em; font-size:.73rem; }
+  #titles-where { font-size:.77rem; }
+  #titles-rail button { font-size:.8rem; }
+  #titles-table th { font-size:.72rem; }
+}

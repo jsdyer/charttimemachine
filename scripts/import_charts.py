@@ -64,6 +64,9 @@ for y, rs in d.items():
         except ValueError as e:
             raise ValueError((y, r)) from e
         song = song.replace("How Deep Is You Love", "How Deep Is Your Love")
+        # Match the spelling on the July 6, 1968 singles page (LAC 4995).
+        if date == "1968-07-06" and artist == "Merrillee Rush":
+            artist = "Merrilee Rush"
         out.append([date, song, artist, pages.get(date, [])])
 for r in out:
     r[1] = r[1].replace('"/"', "/")

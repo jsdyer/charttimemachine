@@ -1,3 +1,4 @@
+import { mountTitles } from "./titles.mjs";
 import {
   $,
   box,
@@ -305,17 +306,19 @@ async function main() {
     ),
   );
   // Opening a second dated link in this tab changes the fragment without reloading.
-  window.addEventListener("hashchange", () => {
+  function loadPair() {
     const incoming = new URLSearchParams(location.hash.slice(1));
     const date = incoming.get("date"), other = incoming.get("other");
     if (!date || lookup(rows, date) < 0 || (other && lookup(rows, other) < 0)) return;
     $("date").value = date;
     $("other").value = other || "";
     draw();
-  });
+  }
+  window.addEventListener("hashchange", loadPair);
   ready(state);
   $("share").textContent = "Copy chart link";
   draw();
   filter();
+  mountTitles(rows,loadPair);
 }
 main().catch(fail);

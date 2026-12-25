@@ -21,6 +21,37 @@ def exercise(page, url):
     page.locator("#work").wait_for(timeout=45000)
     assert page.title() and page.locator("link[rel=canonical]").count() == 1
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.click("#titles-open")
+    page.wait_for_url("**/#titles=1985-08-24&week=9")
+    ranks = page.locator("#titles .tw-rank")
+    assert ranks.all_text_contents() == ["#1", "#19", "#2"]
+    page.click("#titles-first")
+    assert ranks.all_text_contents() == ["#68", "#98", "#43"]
+    page.focus("#titles-week")
+    page.keyboard.press("ArrowRight")
+    assert ranks.all_text_contents() == ["#49", "#90", "#36"]
+    page.click("#titles-last")
+    assert "Air Supply" in page.inner_text("#titles")
+    assert "week=13" in page.url
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#titles-twist").wait_for()
+    assert ranks.all_text_contents() == ["#4", "#1", "#1"]
+    page.click("#titles-proof summary")
+    assert page.locator("#titles-table a").count() == 39
+    assert "IdNumber=340" in page.locator("#titles-tracks a").first.get_attribute("href")
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.click("#titles-cherish")
+    assert "Madonna" in page.inner_text("#titles")
+    assert page.locator("#titles-week").is_hidden()
+    page.click("#titles-next")
+    assert ranks.count() == 2
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    page.select_option("#titles-pick", label="Honey")
+    assert "Mariah Carey" in page.inner_text("#titles")
+    page.click("#titles-feature")
+    page.click("#titles-pair")
+    assert page.input_value("#date") == "1985-08-24"
+    assert page.input_value("#other") == "1994-02-21"
     page.fill("#date", "1985-07-15")
     page.fill("#other", "1964-06-22")
     assert "Corey Hart" in page.inner_text(
