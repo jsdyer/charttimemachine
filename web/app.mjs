@@ -1,3 +1,4 @@
+import { mountComeback } from "./comeback.mjs";
 import { mountTitles } from "./titles.mjs";
 import {
   $,
@@ -319,6 +320,7 @@ async function main() {
   $("share").textContent = "Copy chart link";
   draw();
   filter();
+  mountComeback(rows, cfg, loadPair);
   mountTitles(rows,loadPair);
 }
 main().catch(fail);

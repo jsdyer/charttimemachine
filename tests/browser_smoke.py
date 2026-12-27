@@ -21,6 +21,33 @@ def exercise(page, url):
     page.locator("#work").wait_for(timeout=45000)
     assert page.title() and page.locator("link[rel=canonical]").count() == 1
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
+    assert page.locator("#back-name").inner_text() == "George Harrison"
+    assert "1988" not in page.inner_text("#comeback")
+    assert page.locator("#back-picks").bounding_box()["y"] < 650
+    page.locator("#back-picks button").first.press("Enter")
+    assert "You picked 7 years" in page.inner_text("#back-result")
+    assert "17 years to the day" in page.inner_text("#back-result")
+    assert "6,209 days" in page.inner_text("#back-bars")
+    assert page.url.endswith("#comeback=harrison&view=answer")
+    page.reload(wait_until="domcontentloaded")
+    page.locator("#back-answer").wait_for()
+    assert "You picked" not in page.inner_text("#back-result")
+    assert "IdNumber=768" in page.locator("#back-records a").last.get_attribute("href")
+    page.locator("#back-bars a").first.click()
+    page.wait_for_function("document.querySelector('#back-name').textContent === 'Cher'")
+    assert "Annual list" in page.inner_text("#back-records")
+    page.select_option("#back-select", label="George Harrison")
+    page.locator("#back-picks button").nth(1).click()
+    assert "Correct!" in page.inner_text("#back-result")
+    page.click("#back-compare")
+    assert page.url.endswith("#date=1971-01-16&other=1988-01-16")
+    assert page.locator("#deck h2").all_text_contents() == ["Isn't It a Pity", "Got My Mind Set on You"]
+    page.go_back()
+    page.locator("#back-again").click()
+    assert page.url.endswith("#comeback=harrison&view=play")
+    page.click("#back-next")
+    assert page.inner_text("#back-name") != "George Harrison"
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     page.click("#titles-open")
     page.wait_for_url("**/#titles=1985-08-24&week=9")
     ranks = page.locator("#titles .tw-rank")

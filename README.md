@@ -2,9 +2,10 @@
 
 [Open Chart Time Machine](https://coolcode.ca/charttimemachine/) · By Jeffrey Dyer
 
-Pick a date to find the number one single on Canada’s RPM chart. Compare two birthdays, follow a song and open the original chart.
+Guess how long it took to top Canada’s RPM chart again or find your birthday song.
 
 <!-- coolcode:guide -->
+Guess how many years separate George Harrison’s two January 16 chart dates. Compare his wait with Cher’s, open both RPM records or try another artist.
 Replay The Power of Love from three debuts. At week 13, look for Air Supply and Huey Lewis on the same page. Try Cherish next to compare the first and last artists.
 Try July 13, 1985, compare another birthday and save a two-song card. Search an artist to see their number-one dates. Open the linked RPM record for the rest of the chart when an exact date matches.
 Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, choose Show pair above, then save a card or copy a link with just the two chart dates. The later milestones fall outside the archive.
@@ -12,6 +13,14 @@ Open the Last.fm section on either record to find the song or artist and compare
 On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas.
 Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over.
 <!-- /coolcode:guide -->
+
+## Comeback calendar
+
+[Play the January 16 round](https://coolcode.ca/charttimemachine/#comeback=harrison&view=play) or [see the answer](https://coolcode.ca/charttimemachine/#comeback=harrison&view=answer). In this Canadian RPM index the next entry under George Harrison’s exact name after [January 16, 1971](https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=2376&app=rpm) is [January 16, 1988](https://recherche-collection-search.bac-lac.gc.ca/eng/home/record?IdNumber=768&app=rpm). That’s 17 years, or 6,209 days. [Compare the two listings](https://coolcode.ca/charttimemachine/#date=1971-01-16&other=1988-01-16) to make a chart card.
+
+We pair consecutive No. 1 listings for each exact artist credit in 1964–2000, keeping the longest gap between different songs of at least two full years per credit. Each repeat week updates the starting date. Separate spellings and collaborations stay separate. Of the 77 qualifying credits, Cher and Eric Clapton have the two longest gaps. Bars scale linearly from zero to the longest gap in calendar days. Equal gaps share a rank. The quiz uses completed years at the later listing, with February 28 for leap day in shorter years. The other choices are invented. This measures time between No. 1 listings in the saved index. Artists may have been playing and charting elsewhere in the interval.
+
+Select a comparison bar for the artist’s dates. Each calendar links to a matching RPM record or the annual list. Open **How we counted** for all matching records and both annual lists. Copied quiz and answer links contain the public round and view only. No personal guess, score or birthday is saved.
 
 ## Who got there fastest?
 
@@ -34,6 +43,8 @@ Chart Time Machine reads Chart Watch’s saved artist index from CoolCode once p
 ## Expand or customize
 
 Edit web/data/settings.json for the opening chart date, positive results limit, example artists and milestoneAges (distinct nonnegative whole years in ascending order, with zero for birth). Milestones use February 28 for leap-day birthdays in non-leap years. Gaps over eight days to the next listing flag a possible combined issue. The index does not identify combined issues definitively. Each charts.json row contains ISO date, title, credited artist and an array of LAC record numbers, empty if unmatched. Keep dates unique and sorted. For a rebuild, save English Wikipedia List_of_number-one_singles_of_YEAR_(Canada) HTML as wYEAR for 1964 through 2000 in a temporary directory. Save [RPMD metadata](https://archive.org/download/rpm_dataset/rpm_charts_pages_metadata.csv) there as rpm.csv. With beautifulsoup4 and lxml installed run python3 scripts/import_charts.py DIRECTORY and review the diff, especially changed dates, merged credits and missing scans. Update the year bounds and methodology if extending coverage. This closed historical series has no scheduled fetch. Shared URLs and downloaded cards contain the matched listings only.
+
+In `web/data/settings.json` set `comebackMinimumYears` to a positive whole number to change the qualifying gap, or set `comebackOpening` to an ID from a copied quiz link to change the first artist. The picker and comparisons rebuild from all rows of `web/data/charts.json` after each import. When adding a credited artist, include both dated entries in chronological order with their evidence links. Recheck the total and opening pair in `tests/comeback.test.mjs` and the guide above. Keep the `harrison` shortcut for those two exact dates. Other links use the two public ISO dates joined with an underscore. If a correction removes a pair, the old link explains the change and opens an unanswered round.
 
 The shared title picker rebuilds from the full local index on every load. To correct the replay, open the LAC chart or find the corresponding Top Singles PDF by item number in the RPMD chart pages ZIP. Compare the week, rank and artist on the scan. Edit the issue date, printed chart week, rank and LAC item number in web/power.mjs. Check the adjacent issues, any captions in web/title-model.mjs and the evidence links in web/index.html. Rerun the tests and publication steps below. A replay is shown only when the full set of credits and first No. 1 dates still matches.
 

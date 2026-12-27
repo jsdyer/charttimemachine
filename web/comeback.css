@@ -1,0 +1,218 @@
+/* Keep the chart controls near the first viewport, including below site search. */
+@media screen {
+  html { scroll-padding-top: 4rem }
+  header { padding: .55rem 0 }
+  .intro { padding: .85rem 0 .5rem }
+  .intro p { margin: 0 }
+  h1 { font-size: clamp(1.85rem, 4vw, 3.2rem); margin: .15rem 0 .3rem }
+}
+.time-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1.4rem;
+  font-size: .96rem;
+  font-weight: 700;
+  margin-bottom: .6rem;
+}
+.time-jumps a { display: flex; align-items: center; min-height: 42px }
+.time-jumps #titles-open { display: flex; margin: 0 }
+#titles-open b { display: none }
+#comeback {
+  --mint: #a9f1de;
+  --pink: #ffbfc3;
+  --cream: #fff7dd;
+  --shadow: #1e122e;
+  --pad: clamp(.85rem, 2vw, 1.55rem);
+  padding: var(--pad);
+  border-radius: 14px;
+  border: 1px solid #887299;
+  background: linear-gradient(125deg, #4b2c5a, #302045 72%);
+  margin-bottom: 1.55rem;
+  display: grid;
+  grid-template-columns: 54% 1fr;
+  gap: .75rem var(--pad);
+  align-items: center;
+}
+#comeback > * { min-width: 0 }
+#back-missing, .back-actions, #back-proof { grid-column: 1/-1 }
+#comeback p { margin: 0 }
+.back-heading .eyebrow { color: var(--accent) }
+#back-name {
+  font: bold italic clamp(2rem, 4vw, 3.1rem)/1.04 Georgia, serif;
+  color: var(--cream);
+  margin: .1rem 0 0;
+}
+#back-ask { font-size: clamp(1.2rem, 2.2vw, 1.65rem); font-weight: 690; line-height: 1.2 }
+#back-records, #back-picks { display: grid; grid-template-columns: 1fr 1fr; gap: .8rem; align-self: stretch }
+#back-records { position: relative }
+#back-records::after {
+  content: "➜";
+  position: absolute;
+  inset: 48% auto auto 50%;
+  transform: translate(-50%,-50%);
+  text-align: center;
+  width: 2rem;
+  font: bold 1.28rem/2.05rem system-ui;
+  border-radius: 50%;
+  background: var(--shadow);
+  color: var(--cream);
+}
+.back-ticket {
+  --tone: var(--pink);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  color: var(--shadow);
+  background: var(--tone);
+  border-radius: .6rem;
+  box-shadow: inset 0 -6px #29113022, 0 4px 5px #12081d3d;
+  padding: clamp(.9rem, 1.7vw, 1.3rem);
+}
+.back-ticket + .back-ticket { --tone: var(--mint) }
+.back-vinyl {
+  position: absolute;
+  z-index: -1;
+  width: 79%;
+  right: -8%;
+  top: -.5rem;
+  max-width: 11.8rem;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font: 900 clamp(.95rem, 2vw, 1.4rem) Georgia, serif;
+  transform: rotate(11deg);
+  background:
+    radial-gradient(circle, var(--accent) 0 25%, transparent 26%),
+    conic-gradient(from -48deg, transparent 0deg, #fff5 16deg, transparent 33deg 180deg, #fff4 200deg, transparent 216deg),
+    repeating-radial-gradient(circle, #1c172d 0 3px, #524464 4px);
+  box-shadow: 0 0 0 2px #1c172d;
+  border-radius: 50%;
+}
+.back-calendar {
+  position: relative;
+  width: 43%;
+  max-width: 6rem;
+  text-align: center;
+  color: var(--shadow);
+  background: var(--cream);
+  border: 2px solid;
+  box-shadow: 3px 4px var(--shadow);
+  border-radius: 5px;
+  font-weight: 850;
+  transform: rotate(-4deg);
+}
+.back-calendar::before, .back-calendar::after {
+  content: "";
+  position: absolute;
+  top: -.53rem;
+  left: 15%;
+  width: 7%;
+  height: .72rem;
+  background: var(--shadow);
+  border-radius: 5px;
+}
+.back-calendar::after { left: 77% }
+.back-calendar b {
+  display: block;
+  font: bold .95rem/1.65 ui-monospace, monospace;
+  text-transform: uppercase;
+  background: var(--accent);
+  border-bottom: 2px solid;
+}
+.back-calendar strong { display: block; font: 900 clamp(2rem, 4.5vw, 3.4rem)/1.1 Georgia, serif }
+.back-calendar span { font: bold clamp(1rem, 2.2vw, 1.45rem)/1.2 ui-monospace, monospace }
+.back-ticket h3 {
+  margin: clamp(1.3rem, 3vw, 2.2rem) -2rem 0;
+  padding: .7rem 2rem;
+  font: bold clamp(1.2rem, 2.6vw, 1.75rem)/1.12 Georgia, serif;
+  border-top: 2px dashed #1e122e8c;
+  background: var(--tone);
+}
+.back-ticket a { color: inherit; font-weight: 700; margin-top: auto; padding: .4rem 0 }
+.back-ticket a:focus-visible { outline-color: var(--shadow) }
+#back-picks { grid-template-columns: 1fr; gap: .6rem }
+#back-picks button {
+  padding: .5rem;
+  font-size: clamp(1.1rem, 2vw, 1.4rem);
+  background: var(--accent);
+  color: var(--shadow);
+  border: none;
+  border-radius: .42rem;
+  box-shadow: inset 0 -4px #0002;
+}
+#back-picks button:hover { background: var(--cream) }
+#back-result strong {
+  display: block;
+  font: bold clamp(1.65rem, 3.3vw, 2.4rem)/1.13 Georgia, serif;
+  color: var(--accent);
+}
+#back-result span { display: block; margin: .3rem 0 }
+.back-bar { display: block; padding: .28rem 0; color: var(--cream); font-size: .92rem }
+.back-bar div { display: flex; gap: .3rem; justify-content: space-between }
+.back-bar span { white-space: nowrap }
+.back-bar i { display: block; height: .5rem; margin: .2rem 0; background: var(--pink); border-radius: .12rem }
+.back-bar[aria-current] { color: var(--mint) }
+.back-bar[aria-current] i { background: var(--mint) }
+#back-compare { display: inline-block; padding: .6rem 0; font-weight: 700 }
+.back-actions { display: flex; gap: .6rem; flex-wrap: wrap; align-items: center }
+.back-actions select { max-width: 100%; flex: 1 1 auto; width: 10rem }
+#back-next { color: var(--shadow); background: var(--mint); font-weight: 750 }
+#back-next:hover { background: var(--cream) }
+#back-copied:empty { display: none }
+#back-proof { font-size: .93rem }
+#back-proof summary { font-weight: 700; padding: .5rem 0 }
+#back-proof #back-links p { margin: .62rem 0 }
+@media (max-width: 720px) {
+  #comeback { grid-template-columns: minmax(0, 1fr); gap: .6rem }
+  #back-ask { font-size: 1.05rem }
+  #back-picks { grid-template-columns: repeat(3,minmax(0,1fr)); gap: .45rem }
+  #back-picks button { font-size: 1rem; padding: .45rem .2rem }
+  .back-actions { gap: .4rem }
+  .back-actions button { flex-grow: 1; font-size: .9rem; padding: .4rem }
+  #back-select { width: 8.4rem }
+  .time-jumps { gap: 0 .94rem; font-size: .9rem }
+  .time-jumps a { min-height: 36px }
+}
+@media (max-width: 510px) {
+  header, header nav { gap: .35rem; padding: .28rem 0 }
+  header > a:first-child { font-size: .92rem; gap: .25rem }
+  header nav { font-size: .78rem }
+  header img { width: 24px; height: 24px }
+  .intro { padding: .4rem 0 0 }
+  .intro p { font-size: .9rem; line-height: 1.25 }
+  .intro small { font-size: .77rem }
+  .kicker, .back-heading .eyebrow { font-size: .7rem }
+  #titles-open span, header nav span { display: none }
+  #titles-open b { display: block }
+  .time-jumps { justify-content: space-between; gap: .25rem; font-size: .84rem; margin-bottom: .3rem }
+  #comeback { padding: .7rem }
+  #back-name { font-size: 1.8rem }
+  #back-records { gap: .48rem }
+  #back-records::after { width: 1.47rem; font-size: 1rem; line-height: 1.5rem }
+  .back-ticket { padding: .72rem .55rem .55rem }
+  .back-calendar strong { font-size: 1.8rem }
+  .back-calendar span, .back-calendar b { font-size: .83rem }
+  .back-calendar span { display: block; padding-bottom: .12rem }
+  .back-ticket h3 { font-size: 1.04rem; padding-top: .48rem; padding-bottom: .38rem }
+  .back-ticket a, .back-bar { font-size: .83rem }
+  .back-ticket a { display: flex; align-items: center; min-height: 40px }
+  .back-vinyl { max-width: 8.8rem; font-size: .83rem }
+  .back-ticket h3 { text-wrap: balance }
+}
+
+
+@media (max-width: 365px) {
+  .intro small { font-size: .73rem }
+  .time-jumps { font-size: .8rem }
+  #comeback { gap: .45rem }
+  #back-ask { font-size: 1rem }
+  .back-ticket h3 { margin-top: .85rem }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .back-ticket:has(a) .back-vinyl { animation: back-spin .62s ease-out }
+  .back-bar i { animation: back-fill .46s ease-out; transform-origin: left }
+  @keyframes back-spin { from { transform: rotate(-190deg) } }
+  @keyframes back-fill { from { transform: scaleX(.04) } }
+}

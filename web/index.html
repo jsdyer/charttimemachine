@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="./common.css" />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./titles.css" />
+    <link rel="stylesheet" href="./comeback.css" />
     <script type="module" src="./app.mjs"></script>
     {{VISIT_COUNTER}}
   </head>
@@ -22,14 +23,14 @@
         ><img src="./mark.svg" width="33" height="33" alt="" />CoolCode.ca</a
       >
       <nav>
-        <a href="#sources">Sources &amp; method</a> &nbsp;
-        <a href="{{SOURCE_URL}}">GitHub ↗</a>
+        <a href="#sources">Sources<span> &amp; method</span></a>
+        <a href="{{SOURCE_URL}}">GitHub</a>
       </nav>
     </header>
     <main id="main">
       <div class="intro">
         <div class="kicker">
-          Canada on the radio &nbsp; / &nbsp; RPM singles &nbsp; / &nbsp;
+          Canada · RPM singles ·
           1964–2000
         </div>
         <h1>{{TITLE}}</h1>
@@ -42,10 +43,42 @@
         example are below.</noscript
       >
       <div id="work" hidden>
-        <a class="noprint" id="titles-open" href="#titles=1985-08-24&amp;week=9">Three artists took The Power of Love to No. 1. Who got there fastest? ↓</a>
+        <nav class="time-jumps noprint" aria-label="Explore the charts">
+          <a href="#date">Birthday song ↓</a>
+          <a href="#find">Find an artist ↓</a>
+          <a id="titles-open" href="#titles=1985-08-24&amp;week=9"><span>The Power of Love race ↓</span><b>Title race ↓</b></a>
+        </nav>
+        <section id="comeback" class="noprint" hidden aria-labelledby="back-name">
+          <p id="back-missing" hidden>That pair is missing from this edition. Try this one instead.</p>
+          <div class="back-heading">
+            <p class="eyebrow">Comeback calendar</p>
+            <h2 id="back-name" tabindex="-1"></h2>
+          </div>
+          <p id="back-ask"></p>
+          <div id="back-records"></div>
+          <div id="back-picks" role="group" aria-labelledby="back-ask"></div>
+          <div id="back-answer" hidden>
+            <p id="back-result" role="status" tabindex="-1"></p>
+            <div id="back-bars"></div>
+            <a id="back-compare">Compare both charts ↓</a>
+          </div>
+          <div class="back-actions">
+            <select id="back-select" aria-label="Choose another artist"></select>
+            <button id="back-next" type="button">Next artist →</button>
+            <button id="back-again" type="button" hidden>Play again</button>
+            <button id="back-copy" type="button">Copy quiz link</button>
+            <span role="status" id="back-copied"></span>
+          </div>
+          <details id="back-proof" hidden>
+            <summary>How we counted · Sources</summary>
+            <p id="back-method"></p>
+            <div id="back-links"></div>
+          </details>
+        </section>
+        <h2 class="noprint" id="by-date">What was No. 1 on your birthday?</h2>
         <div class="controls">
           <label
-            >Pick a date, such as a birthday<input
+            >Pick a date (1964–2000)<input
               id="date"
               type="date" /></label
           ><label

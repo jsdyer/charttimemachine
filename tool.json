@@ -1,7 +1,7 @@
 {
   "id": "charttimemachine",
   "title": "Chart Time Machine",
-  "description": "Pick a date to find the number one single on Canada’s RPM chart. Compare two birthdays, follow a song and open the original chart.",
+  "description": "Guess how long it took to top Canada’s RPM chart again or find your birthday song.",
   "category": "projects",
   "tags": [
     "music",
@@ -12,7 +12,9 @@
     "nostalgia",
     "Canada",
     "songs",
-    "radio"
+    "radio",
+    "quiz",
+    "comebacks"
   ],
   "icon": "library-big",
   "url": "/charttimemachine/",
