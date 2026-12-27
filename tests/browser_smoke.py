@@ -23,7 +23,12 @@ def exercise(page, url):
     assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert page.locator("#back-name").inner_text() == "George Harrison"
     assert "1988" not in page.inner_text("#comeback")
-    assert page.locator("#back-picks").bounding_box()["y"] < 650
+    picks = page.locator("#back-picks").bounding_box()
+    # Leave room for the public search bar. Shared notices and facts follow the game.
+    assert picks["y"] + picks["height"] <= 660
+    assert page.evaluate("""() => ['[data-coolcode-commitments]', '[data-coolcode-header]']
+        .every(selector => document.querySelector('#comeback').compareDocumentPosition(
+            document.querySelector(selector)) & Node.DOCUMENT_POSITION_FOLLOWING)""")
     page.locator("#back-picks button").first.press("Enter")
     assert "You picked 7 years" in page.inner_text("#back-result")
     assert "17 years to the day" in page.inner_text("#back-result")

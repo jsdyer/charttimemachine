@@ -2,10 +2,16 @@
 @media screen {
   html { scroll-padding-top: 4rem }
   header { padding: .55rem 0 }
+  [data-coolcode-header]:not(:empty) { margin-top: 1.5rem }
+  body:has(cc-finder) header { padding-block: .2rem }
+  body:has(cc-finder) .intro { padding-block: .3rem }
+  body:has(cc-finder) .intro h1 { margin-block: .15rem }
   .intro { padding: .85rem 0 .5rem }
-  .intro p { margin: 0 }
+  .intro-note { margin-bottom: 1.25rem }
+  .intro-note p { margin: 0 }
   h1 { font-size: clamp(1.85rem, 4vw, 3.2rem); margin: .15rem 0 .3rem }
 }
+main:has(#work[hidden]) .time-jumps { display: none }
 .time-jumps {
   display: flex;
   flex-wrap: wrap;
@@ -27,7 +33,7 @@
   border-radius: 14px;
   border: 1px solid #887299;
   background: linear-gradient(125deg, #4b2c5a, #302045 72%);
-  margin-bottom: 1.55rem;
+  margin-bottom: .8rem;
   display: grid;
   grid-template-columns: 54% 1fr;
   gap: .75rem var(--pad);
@@ -181,8 +187,8 @@
   header nav { font-size: .78rem }
   header img { width: 24px; height: 24px }
   .intro { padding: .4rem 0 0 }
-  .intro p { font-size: .9rem; line-height: 1.25 }
-  .intro small { font-size: .77rem }
+  .intro-note p { font-size: .9rem; line-height: 1.25 }
+  .intro-note small { font-size: .77rem }
   .kicker, .back-heading .eyebrow { font-size: .7rem }
   #titles-open span, header nav span { display: none }
   #titles-open b { display: block }
@@ -204,7 +210,7 @@
 
 
 @media (max-width: 365px) {
-  .intro small { font-size: .73rem }
+  .intro-note small { font-size: .73rem }
   .time-jumps { font-size: .8rem }
   #comeback { gap: .45rem }
   #back-ask { font-size: 1rem }
