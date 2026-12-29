@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en-CA" data-theme="custom">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="description" content="{{DESCRIPTION}}" />
+    <meta name="referrer" content="no-referrer" />
+    <title>
+      Canadian 78 rpm records and historical audio | Canadian 78s · CoolCode
+    </title>
+    <link rel="icon" href="./mark.svg" />
+    <link rel="stylesheet" href="./common.css" />
+    <link rel="stylesheet" href="./style.css" />
+    <script type="module" src="./app.mjs"></script>
+    {{VISIT_COUNTER}}
+  </head>
+  <body data-tool-id="{{TOOL_ID}}">
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a href="https://coolcode.ca/"
+        ><img src="./mark.svg" width="34" height="34" alt="" />CoolCode.ca</a
+      >
+      <a id="parent-tool" href="/charttimemachine/">← Chart Time Machine</a>
+      <nav>
+        <a href="#sources">Sources &amp; method</a
+        ><a href="{{SOURCE_URL}}">GitHub</a>{{ISSUE_LINK}}
+      </nav>
+    </header>
+    <main id="main">
+      <div class="intro">
+        <div class="kicker">
+          The listening room &nbsp; / &nbsp; Canadian sound archives
+        </div>
+        <h1>{{TITLE}}</h1>
+        <p>{{DESCRIPTION}}</p>
+        {{COMMITMENTS}}
+      </div>
+      <p id="loading" role="status">Opening the collection…</p>
+      <noscript
+        >Enable JavaScript to explore the data or follow the source links
+        below.</noscript
+      >
+      <div id="work" hidden>
+        <section id="duet" class="frame" aria-labelledby="duetHeading" hidden>
+          <div class="duetHead">
+            <span class="tag" id="round"></span>
+            <a href="#browse">Browse all records ↓</a>
+          </div>
+          <h2 id="duetHeading">Which “O Canada” has the anthem music?</h2>
+          <div id="twoSides">
+            <div>
+              <button id="leftDisc"></button>
+              <div class="credit"></div>
+            </div>
+            <div>
+              <button id="rightDisc"></button>
+              <div class="credit"></div>
+            </div>
+          </div>
+          <p id="result" role="status"></p>
+          <div class="row">
+            <button id="uncover" aria-controls="twoSides twist"></button>
+            <button id="nextPair"></button>
+          </div>
+          <p id="twist" hidden>
+            Could you get both songs on one 78? Yes. The
+            <a href="https://www.historymuseum.ca/collections/archive/3354195">Canadian Museum of History lists both on a single disc</a>.
+            That’s a separate museum record.
+            <a href="/charttimemachine/#titles=1985-08-24&amp;week=9">Try the same title puzzle on the RPM charts with The Power of Love</a>.
+            <a href="https://www.canada.ca/en/canadian-heritage/services/anthem-canada/people-behind-anthem.html">Meet the anthem’s composer</a>.
+          </p>
+          <small id="selection"></small>
+        </section>
+        <section id="browse" class="panel gap">
+          <div class="controls">
+            <label class="wide"
+              >Title, performer, composer or record number<input
+                type="search"
+                id="q"
+                placeholder="Try Alouette or Lavallée" /></label
+            ><label>Release year<select id="year"></select></label
+            ><label>Record label<select id="label"></select></label
+            ><label
+              >Archive extras<select id="image">
+                <option value="">All audio</option>
+                <option value="yes">With image</option>
+              </select></label
+            >
+          </div>
+          <div class="row gap" id="examples">
+            <button id="clear">Clear filters</button>
+          </div>
+        </section>
+        <div class="row gap">
+          <strong id="count" role="status"></strong
+          ><button id="shuffle" class="primary">
+            Surprise me with a recording
+          </button>
+        </div>
+        <section class="split gap" id="turntable">
+          <figure class="frame">
+            <div class="deck">
+              <svg viewBox="0 0 480 360" aria-hidden="true">
+                <defs>
+                  <radialGradient id="wood">
+                    <stop stop-color="#b37039" />
+                    <stop offset="1" stop-color="#72371d" />
+                  </radialGradient>
+                  <linearGradient id="shine" gradientTransform="rotate(36)">
+                    <stop stop-color="#111219" />
+                    <stop offset=".32" stop-color="#48414b" />
+                    <stop offset=".5" stop-color="#12121b" />
+                    <stop offset=".78" stop-color="#303341" />
+                    <stop offset="1" stop-color="#08090d" />
+                  </linearGradient>
+                  <linearGradient id="brass">
+                    <stop stop-color="#8e4f16" />
+                    <stop offset=".5" stop-color="#fff3b4" />
+                    <stop offset="1" stop-color="#be7a2c" />
+                  </linearGradient>
+                </defs>
+                <rect
+                  x="3"
+                  y="3"
+                  width="474"
+                  height="354"
+                  rx="20"
+                  fill="url(#wood)"
+                  stroke="#c28c57"
+                  stroke-width="3"
+                />
+                <rect
+                  x="14"
+                  y="14"
+                  width="452"
+                  height="332"
+                  rx="13"
+                  fill="none"
+                  stroke="#e3b26d"
+                />
+                <g id="disc">
+                  <circle
+                    cx="190"
+                    cy="180"
+                    r="161"
+                    fill="url(#shine)"
+                    stroke="#0c080f"
+                    stroke-width="6"
+                  />
+                  <g id="grooves"></g>
+                  <circle
+                    cx="190"
+                    cy="180"
+                    r="72"
+                    fill="#8a2136"
+                    stroke="#eabb63"
+                    stroke-width="2"
+                  />
+                  <circle
+                    cx="190"
+                    cy="180"
+                    r="66"
+                    fill="none"
+                    stroke="#eabb63"
+                  />
+                  <g
+                    fill="#ffe09a"
+                    text-anchor="middle"
+                    font-family="Georgia,serif"
+                  >
+                    <text
+                      id="badge"
+                      x="190"
+                      y="152"
+                      font-size="20"
+                      font-weight="bold"
+                    ></text>
+                    <text x="190" y="212" id="pressed" font-size="23"></text>
+                    <text x="190" y="230" font-size="10">COOLCODE.CA</text>
+                  </g>
+                  <circle cx="190" cy="180" r="5" fill="url(#brass)" />
+                  <circle cx="190" cy="28" r="4" fill="#ffe09a" />
+                </g>
+                <g stroke="#342424" stroke-width="2" fill="url(#brass)">
+                  <circle cx="407" cy="63" r="29" />
+                  <path
+                    d="M398 55h18v101q0 22-17 38l-78 77-12-13 74-74q15-13 15-32Z"
+                  />
+                  <circle cx="313" cy="263" r="24" />
+                  <circle cx="313" cy="263" r="13" fill="#572e1d" />
+                  <circle cx="407" cy="63" r="8" fill="#603727" />
+                  <rect x="376" y="280" width="58" height="33" rx="6" />
+                </g>
+                <text
+                  x="405"
+                  y="303"
+                  fill="#331919"
+                  text-anchor="middle"
+                  font-weight="bold"
+                  id="speed"
+                ></text>
+              </svg>
+            </div>
+            <figcaption>
+              Illustrated turntable. Open the archive for the sound and any
+              original image.
+            </figcaption>
+          </figure>
+          <article class="panel">
+            <p id="edition" class="kicker"></p>
+            <h2 id="song"></h2>
+            <div id="credits"></div>
+            <p>
+              <a class="cta" id="listen"
+                >Listen at Library and Archives Canada ↗</a
+              >
+            </p>
+            <p id="scan"></p>
+            <a id="catalog">Open the Aurora catalogue entry</a>
+          </article>
+        </section>
+        <div class="row gap">
+          <button id="prev">Previous</button><button id="next">Next</button
+          ><label class="grow"
+            >Pick a recording<select id="pick"></select
+          ></label>
+        </div>
+        <details class="panel gap">
+          <summary>Browse all matching records</summary>
+          <div id="sleeves"></div>
+        </details>
+        <section class="panel gap" id="speedlab">
+          <h2>What if you played a 78 at 45?</h2>
+          <p>
+            Try the speed selector, then spin the illustrated disc. Watch the
+            gold dot. The demonstration is silent and leaves the archive
+            recording untouched.
+          </p>
+          <div class="controls">
+            <label
+              >Turntable speed<select id="rpm">
+                <option value="33.333333333333336">33⅓ rpm</option>
+                <option value="45">45 rpm</option>
+                <option value="78">78 rpm</option>
+              </select></label
+            ><button id="spin" aria-pressed="false">Spin the disc above</button>
+          </div>
+          <p id="pitch" class="notice gap" aria-live="polite"></p>
+          <details>
+            <summary>How speed changes pitch and duration</summary>
+            <p>
+              Divide the playback speed by the intended speed. Multiply a tone’s
+              frequency by that ratio and divide its playing time by the ratio.
+              The musical shift is 12 × log₂(ratio) semitones. This example
+              assumes a nominal 78 rpm record and a three-minute side.
+              Historical recording speeds varied.
+            </p>
+          </details>
+        </section>
+        <div class="actions">
+          <button id="share">Copy view link</button
+          ><button id="print">Print</button
+          ><span id="shared" role="status"></span>
+        </div>
+      </div>
+      <!-- common-use-links -->
+      <section id="sources">
+        <h2>Sources and method</h2>
+        <p id="scope"></p>
+        <p>
+          This listening selection uses release years, names and labels from
+          <a
+            href="https://www.canada.ca/en/library-archives/collection/research-help/arts-culture/gramophone-phonograph.html"
+            >Library and Archives Canada’s gramophone and phonograph
+            collection</a
+          >. The collection includes Canadian performers, composers and material
+          recorded abroad. A release year can differ from the performance date.
+          Some entries describe multiple pieces. Search ignores accents and
+          includes French titles.
+        </p>
+        <p>
+          The paired discs use selected titles and credits from this sample.
+          We shorten the titles to the words they share until you turn the labels over.
+          Inspect a release to read the full catalogue wording and browse related matches.
+          The archive may ask to check your browser before it opens.
+        </p>
+        <p>
+          The collection covers several formats. Inclusion here does not certify
+          a disc’s speed, manufacture or condition. The drawn label is a
+          CoolCode illustration. Image availability means the archive viewer
+          listed an image file. Audio availability means it listed an MP3 when
+          checked. Press play in the archive viewer. Access can change.
+        </p>
+        <p>
+          Recordings, compositions and label artwork can have different rights.
+          CoolCode links to the archive and hosts only catalogue information and
+          its own illustration. Check the archive’s terms before reusing any
+          media. Historical titles and descriptions reflect their era.
+        </p>
+        <p>
+          <a
+            href="https://recherche-collection-search.bac-lac.gc.ca/eng/home/searchadvanced?DataSource=Library%7CVG"
+            >Search the full archive</a
+          >
+          · <a href="./data/records.json">Download this selection</a>
+        </p>
+        <p>
+          CoolCode counts aggregate visits. Searches and calculations run in
+          this browser. Following a source link opens that publisher’s site.
+        </p>
+        <nav class="row gap" aria-label="Related tools">
+          <a href="/cancon-atlas/">CanCon Atlas</a
+          ><a href="/charttimemachine/">Chart Time Machine</a
+          ><a href="/topics/how-canada-works/">How Canada Works</a>
+        </nav>
+      </section>
+    </main>
+    <footer>
+      By Jeffrey Dyer · <a href="https://coolcode.ca/">CoolCode.ca</a
+      ><a href="{{SOURCE_URL}}/web/data">Download data</a>
+    </footer>
+  </body>
+</html>

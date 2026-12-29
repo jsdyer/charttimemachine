@@ -1,7 +1,7 @@
 {
   "id": "charttimemachine",
   "title": "Chart Time Machine",
-  "description": "Guess how long it took to top Canada’s RPM chart again or find your birthday song.",
+  "description": "Find your birthday song on Canada’s RPM charts, guess a comeback or listen to earlier Canadian 78s.",
   "category": "projects",
   "tags": [
     "music",
@@ -14,7 +14,21 @@
     "songs",
     "radio",
     "quiz",
-    "comebacks"
+    "comebacks",
+    "archives",
+    "discs",
+    "gramophone",
+    "recordings",
+    "Quebec",
+    "chansons",
+    "78rpm",
+    "phonograph",
+    "labels",
+    "composers",
+    "O Canada",
+    "Calixa Lavallée",
+    "J. B. Labelle",
+    "Canadian 78s"
   ],
   "icon": "library-big",
   "url": "/charttimemachine/",
@@ -23,6 +37,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes."
+    "detail": "RPM chart records at Library and Archives Canada, RPMD issue metadata and annual number-one indexes. Canadian 78s uses selected gramophone records from Library and Archives Canada."
   }
 }

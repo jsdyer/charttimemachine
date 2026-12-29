@@ -2,7 +2,7 @@
 
 [Open Chart Time Machine](https://coolcode.ca/charttimemachine/) · By Jeffrey Dyer
 
-Guess how long it took to top Canada’s RPM chart again or find your birthday song.
+Find your birthday song on Canada’s RPM charts, guess a comeback or listen to earlier Canadian 78s.
 
 <!-- coolcode:guide -->
 Guess how many years separate George Harrison’s two January 16 chart dates. Compare his wait with Cher’s, open both RPM records or try another artist.
@@ -12,6 +12,7 @@ Try Birthday milestones for July 15, 1985. Pick the age 5 and age 10 listings, c
 Open the Last.fm section on either record to find the song or artist and compare listening today with a Canadian chart date. Only following a link sends the search to Last.fm.
 On June 27, 1970, follow The Beatles from the RPM single into a saved ListenBrainz artist chart or start an album search in Setlist Atlas.
 Compare the twelve Stars on 45 listings with five matching RPM archive dates. In the return chart, follow Torn across the week The Way took over.
+Go back before the charts in Canadian 78s. Compare two O Canada labels from 1916 and 1919, check the composers and listen at Library and Archives Canada.
 <!-- /coolcode:guide -->
 
 ## Comeback calendar
@@ -78,3 +79,14 @@ Commit the reviewed inputs, source, tests, tool.json and this guide. Push main w
 No account, ads or saved profiles. Controls run in the browser. A shared link can include selections in its fragment. The shared counter receives aggregate tool events without the entered values. Following a source or related search opens its destination.
 
 The server adapter in integrations/listening.mjs is tested with fixtures and stays outside the published site. The live interface offers ordinary links. After reviewing the reply, check attribution, consent and limits before connecting counts to an explicit request for a chart entry. Keep results temporary and label the retrieval date. Reserve LASTFM_API_KEY for the server if approved.
+
+## Canadian 78s section
+
+[Open Canadian 78s](https://coolcode.ca/charttimemachine/canadian78s/) · [Source, inputs and refresh instructions](merged/canadian78s/README.md) · [Original revision](https://github.com/jsdyer/canadian78s/tree/cf8f8ab2614e846b26165a5011d9f452dbeb0241)
+
+Maintain this section in `merged/canadian78s/`. The host build runs its offline build before publishing both tools together. Existing URLs under `/canadian78s/` redirect to the same relative paths in the section. Keep its original counter ID, saved settings and data filenames so Chart Time Machine can report individual sections and the combined total. The archived repository holds earlier commits. This section has no scheduled collector.
+
+```sh
+(cd merged/canadian78s && node --test tests/*.test.mjs && python3 -m unittest discover -s tests && python3 scripts/build.py && python3 tests/browser_smoke.py)
+python3 scripts/build.py
+```

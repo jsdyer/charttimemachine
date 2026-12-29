@@ -1,0 +1,202 @@
+{
+  "checked": "2026-12-07",
+  "pages": {
+    "av1900": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=0&digitalcontenttypecode=1&DateBucket=1900-1909",
+      "ids": [
+        "1034323214",
+        "64550799",
+        "1034319797"
+      ]
+    },
+    "av1900-176": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=176&digitalcontenttypecode=1&DateBucket=1900-1909",
+      "ids": [
+        "1007642459"
+      ]
+    },
+    "av1900-352": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=352&digitalcontenttypecode=1&DateBucket=1900-1909",
+      "ids": [
+        "1007519548",
+        "1019372445",
+        "1019421478"
+      ]
+    },
+    "av1910": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=0&digitalcontenttypecode=1&DateBucket=1910-1919",
+      "ids": [
+        "1034273662",
+        "645172379",
+        "1007665151",
+        "1019337375"
+      ]
+    },
+    "av1910-580": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=580&digitalcontenttypecode=1&DateBucket=1910-1919",
+      "ids": [
+        "1019368248",
+        "1007632898",
+        "1007697213"
+      ]
+    },
+    "av1910-1161": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=1161&digitalcontenttypecode=1&DateBucket=1910-1919",
+      "ids": [
+        "1007665599",
+        "1019421508",
+        "1019371617",
+        "62472882",
+        "1007771398"
+      ]
+    },
+    "av1920": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=0&digitalcontenttypecode=1&DateBucket=1920-1929",
+      "ids": [
+        "1034064901",
+        "1007665307",
+        "1007661544",
+        "1033744364",
+        "1007628506"
+      ]
+    },
+    "av1920-827": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=827&digitalcontenttypecode=1&DateBucket=1920-1929",
+      "ids": [
+        "1019354866",
+        "1007776420",
+        "1007634976",
+        "1007653602",
+        "1007776505"
+      ]
+    },
+    "av1920-1654": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=1654&digitalcontenttypecode=1&DateBucket=1920-1929",
+      "ids": [
+        "1019404862",
+        "1007652259",
+        "1019404295",
+        "1019373880",
+        "1019401042"
+      ]
+    },
+    "av1930": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=0&digitalcontenttypecode=1&DateBucket=1930-1939",
+      "ids": [
+        "1019402669",
+        "1007659370",
+        "1034309310",
+        "1007636549",
+        "1019326285"
+      ]
+    },
+    "av1930-409": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=409&digitalcontenttypecode=1&DateBucket=1930-1939",
+      "ids": [
+        "1007636372",
+        "1007644073",
+        "1033713725",
+        "1019408384",
+        "1007639387"
+      ]
+    },
+    "av1930-819": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=819&digitalcontenttypecode=1&DateBucket=1930-1939",
+      "ids": [
+        "1019369741",
+        "1034285354",
+        "1007638046",
+        "1007639729",
+        "1007639164"
+      ]
+    },
+    "av1940": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=0&digitalcontenttypecode=1&DateBucket=1940-1949",
+      "ids": [
+        "1019408619",
+        "1007668612",
+        "1019329749",
+        "1007690226",
+        "1007694241"
+      ]
+    },
+    "av1940-207": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=207&digitalcontenttypecode=1&DateBucket=1940-1949",
+      "ids": [
+        "1007690530",
+        "1007671058",
+        "1033887815",
+        "1007643545",
+        "1007672314"
+      ]
+    },
+    "av1940-415": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=415&digitalcontenttypecode=1&DateBucket=1940-1949",
+      "ids": [
+        "1019370113",
+        "1019370669",
+        "1007691118",
+        "1019421506",
+        "1019423169"
+      ]
+    },
+    "av1950": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=100&start=0&digitalcontenttypecode=1&DateBucket=1950-1959",
+      "ids": [
+        "1007688516",
+        "1007690268",
+        "1007621555",
+        "1007672890",
+        "1007693288",
+        "1007661706",
+        "1007693199"
+      ]
+    },
+    "byO": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=25&start=0&digitalcontenttypecode=1&Title=O%20Canada",
+      "ids": [
+        "1007622412",
+        "1007670900"
+      ]
+    },
+    "byMaple": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=25&start=0&digitalcontenttypecode=1&Title=Maple%20Leaf%20Forever",
+      "ids": [
+        "1007652993",
+        "1034319200"
+      ]
+    },
+    "byEn": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=25&start=0&digitalcontenttypecode=1&Title=En%20roulant%20ma%20boule",
+      "ids": [
+        "1007621968",
+        "1007624404",
+        "1019380172"
+      ]
+    },
+    "byCanoe": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=25&start=0&digitalcontenttypecode=1&Title=Canoe",
+      "ids": [
+        "1007624531",
+        "1019324494",
+        "1007628772"
+      ]
+    },
+    "byAlouette": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=25&start=0&digitalcontenttypecode=1&Title=Alouette",
+      "ids": [
+        "1007622840",
+        "1019382703",
+        "1007643864"
+      ]
+    },
+    "byMon": {
+      "url": "https://recherche-collection-search.bac-lac.gc.ca/eng/Home/Result?DataSource=Library%7cVG&num=25&start=0&digitalcontenttypecode=1&Title=Mon%20pays",
+      "ids": [
+        "1056967251",
+        "1007654820",
+        "1019336496"
+      ]
+    }
+  }
+}

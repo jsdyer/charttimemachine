@@ -164,3 +164,17 @@ input[type="date"] {
 }
 .features li:nth-child(even) a { border-color: #a9f1de; }
 .features a:hover { background: #493365; }
+
+.listening-room {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem 1.5rem;
+  padding: .75rem 1rem;
+  border-inline-start: .32rem solid #a9f1de;
+  background: var(--paper);
+  margin-bottom: .9rem;
+}
+.listening-room strong { display: block; color: #a9f1de }
+.listening-room p { flex: 1 1 25rem; margin: 0 }
+#anthem-quiz { font-weight: bold }

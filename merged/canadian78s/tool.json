@@ -1,0 +1,31 @@
+{
+  "id": "canadian78s",
+  "title": "Canadian 78s",
+  "description": "Browse early Canadian recordings by release year, performer, composer or label. Pick a record and listen at Library and Archives Canada.",
+  "category": "media",
+  "tags": [
+    "music",
+    "archives",
+    "discs",
+    "gramophone",
+    "recordings",
+    "Quebec",
+    "chansons",
+    "78rpm",
+    "phonograph",
+    "labels",
+    "composers",
+    "O Canada",
+    "Calixa Lavallée",
+    "J. B. Labelle"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/canadian78s/",
+  "source": "https://github.com/jsdyer/canadian78s",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Selected catalogue metadata from the Library and Archives Canada gramophone and phonograph collection. Audio and scans stay with the archive."
+  }
+}

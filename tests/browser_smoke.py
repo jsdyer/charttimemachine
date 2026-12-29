@@ -145,6 +145,15 @@ def exercise(page, url):
     page.evaluate("location.hash='date=1998-06-15&other=1998-06-22'")
     page.wait_for_function("document.querySelector('#date').value==='1998-06-15'")
     assert page.locator("#deck h2").all_text_contents() == ["The Way", "Torn"]
+    page.click("#anthem-quiz")
+    page.wait_for_selector("#duet")
+    assert "1916" in page.inner_text("#leftDisc")
+    assert "1919" in page.inner_text("#rightDisc")
+    page.click("#uncover")
+    assert "Calixa Lavallée" in page.inner_text("#twoSides")
+    assert "J. B. Labelle" in page.inner_text("#twoSides")
+    assert page.get_attribute("#parent-tool","href") == "/charttimemachine/"
+    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth")
     assert not errors, errors
 
 
